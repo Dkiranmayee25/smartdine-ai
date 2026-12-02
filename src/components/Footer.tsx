@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Award, ShieldCheck, Database, Cpu, MapPin } from 'lucide-react';
+import { Sparkles, Compass, Heart, CalendarCheck, Sliders, ShieldCheck } from 'lucide-react';
 
 interface FooterProps {
   onSelectTab: (tab: string) => void;
@@ -18,80 +18,72 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               <span className="font-serif font-bold text-lg text-white">SmartDine AI</span>
             </div>
             <p className="text-stone-400 text-xs leading-relaxed">
-              A Real-Time, Location-Aware and Personalized Restaurant Recommendation Platform Using Generative AI and Retrieval-Augmented Generation.
+              Find the perfect place to eat nearby with smart, personalized dining suggestions tailored to your taste, budget, and cravings.
             </p>
             <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded bg-stone-900 border border-stone-800 text-[11px] text-amber-400">
-              <Award className="w-3.5 h-3.5 text-amber-500" />
-              <span>Final-Year B.Tech Computer Science Project</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
+              <span>Smart Dining Recommendations</span>
             </div>
           </div>
 
           <div>
-            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px] mb-3">Discovery & AI</h4>
+            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px] mb-3">Explore</h4>
             <ul className="space-y-2">
               <li>
                 <button onClick={() => onSelectTab('discovery')} className="hover:text-amber-400 transition-colors">
-                  Restaurant Catalog
+                  Explore Dining
                 </button>
               </li>
               <li>
                 <button onClick={() => onSelectTab('ai-assistant')} className="hover:text-amber-400 transition-colors">
-                  AI RAG Conversational Assistant
+                  SmartDine Assistant
                 </button>
               </li>
               <li>
                 <button onClick={() => onSelectTab('compare')} className="hover:text-amber-400 transition-colors">
-                  Multi-Restaurant Comparison
+                  Compare Restaurants
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onSelectTab('reservations')} className="hover:text-amber-400 transition-colors">
+                  Table Reservations
                 </button>
               </li>
               <li>
                 <button onClick={() => onSelectTab('preferences')} className="hover:text-amber-400 transition-colors">
-                  Dietary & Ambience Preferences
+                  Dining Preferences
                 </button>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px] mb-3">Engineering Pillars</h4>
+            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px] mb-3">About SmartDine</h4>
             <ul className="space-y-2 text-stone-400">
-              <li className="flex items-center space-x-2">
-                <Database className="w-3.5 h-3.5 text-stone-500" />
-                <span>Deterministic Hard Filtering</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <Cpu className="w-3.5 h-3.5 text-stone-500" />
-                <span>Gemini Evidence Grounding</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-stone-500" />
-                <span>Haversine Geographic Index</span>
-              </li>
-              <li className="flex items-center space-x-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-stone-500" />
-                <span>Strict Anti-Hallucination Audit</span>
-              </li>
+              <li>Verified Restaurant Menus</li>
+              <li>Real-Time Table Bookings</li>
+              <li>Dietary & Allergen Filtering</li>
+              <li>Location-Based Suggestions</li>
+              <li>Community Ratings & Reviews</li>
             </ul>
           </div>
 
           <div className="space-y-3">
-            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px]">Academic Evaluation</h4>
+            <h4 className="font-semibold text-stone-200 uppercase tracking-wider text-[11px]">Help & Support</h4>
             <p className="text-stone-400 text-xs">
-              Review live Precision@K, NDCG@K, constraint satisfaction rates, and latency benchmarks.
+              Need assistance or have feedback on a dining experience? Our team is here to help.
             </p>
-            <button
-              onClick={() => onSelectTab('evaluation')}
-              className="w-full px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-850 border border-stone-700/80 hover:border-amber-500/50 text-amber-400 hover:text-amber-300 font-medium text-xs transition-colors flex items-center justify-center space-x-2 shadow-sm"
-            >
-              <Award className="w-4 h-4 text-amber-500" />
-              <span>Launch Evaluation Dashboard</span>
-            </button>
+            <div className="flex flex-col space-y-1.5 text-stone-300 text-xs">
+              <span className="hover:text-amber-300 cursor-pointer">Frequently Asked Questions</span>
+              <span className="hover:text-amber-300 cursor-pointer">Privacy Policy</span>
+              <span className="hover:text-amber-300 cursor-pointer">Terms of Service</span>
+            </div>
           </div>
         </div>
 
         <div className="border-t border-stone-850 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center text-[11px] text-stone-500">
-          <p>© 2026 SmartDine AI — Academic Research & Demonstration Project. Grounded in live restaurant evidence.</p>
-          <p className="mt-2 sm:mt-0 font-mono text-[10px]">React 19 • Express • TypeScript • Gemini 3.8 Flash • Tailwind CSS</p>
+          <p>© 2026 SmartDine AI. All rights reserved.</p>
+          <p className="mt-2 sm:mt-0 font-sans text-[11px] text-stone-500">Crafted for memorable dining experiences</p>
         </div>
       </div>
     </footer>

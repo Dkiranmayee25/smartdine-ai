@@ -10,6 +10,7 @@ import {
   AlertCircle,
   Sparkles
 } from 'lucide-react';
+import { getPopularAreasForCity } from '../types/index.js';
 
 interface SpeechRecognitionEventLike {
   resultIndex: number;
@@ -125,7 +126,9 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
       }
     }
 
-    return () => {
+    const primaryArea = getPopularAreasForCity(contextHint).areas[0]?.name || 'downtown';
+
+  return () => {
       if (animationIntervalRef.current) {
         clearInterval(animationIntervalRef.current);
       }
@@ -292,6 +295,8 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
 
   const currentDisplay = transcript || interimText;
 
+  const primaryArea = getPopularAreasForCity(contextHint).areas[0]?.name || 'downtown';
+
   return (
     <div
       role="dialog"
@@ -299,11 +304,11 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
       aria-labelledby="voice-search-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in"
     >
-      <div className="relative w-full max-w-xl bg-stone-900 border border-stone-750 rounded-3xl shadow-2xl p-6 sm:p-8 flex flex-col space-y-6 text-stone-100 overflow-hidden">
+      <div className="relative w-full max-w-xl bg-[var(--surface)] border border-stone-750 rounded-3xl shadow-2xl p-6 sm:p-8 flex flex-col space-y-6 text-fg overflow-hidden">
         <div className="absolute -top-24 -right-24 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-orange-600/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="flex items-center justify-between relative z-10 border-b border-stone-800 pb-4">
+        <div className="flex items-center justify-between relative z-10 border-b border-[var(--border)] pb-4">
           <div className="flex items-center space-x-3">
             <div
               className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-colors ${
@@ -311,7 +316,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                   ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse'
                   : speechState === 'confirming'
                   ? 'bg-amber-500/20 text-amber-400 border border-amber-500/40'
-                  : 'bg-stone-800 text-stone-300 border border-stone-700'
+                  : 'bg-[var(--surface-hover)] text-[var(--fg-muted)] border border-[var(--border)]'
               }`}
             >
               <Mic className="w-5 h-5" />
@@ -319,11 +324,11 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
             <div>
               <h2 id="voice-search-title" className="font-serif text-lg sm:text-xl font-bold text-white flex items-center space-x-2">
                 <span>SmartDine Voice Search</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-stone-800 text-amber-400 border border-stone-700">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--surface-hover)] text-amber-400 border border-[var(--border)]">
                   Web Speech RAG
                 </span>
               </h2>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-[var(--fg-subtle)]">
                 Natural-language discovery grounded in real catalog facts • {contextHint}
               </p>
             </div>
@@ -331,7 +336,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
           <button
             onClick={handleCancel}
             aria-label="Close voice search modal"
-            className="p-2 rounded-xl bg-stone-850 hover:bg-stone-800 text-stone-400 hover:text-white transition-colors border border-stone-750"
+            className="p-2 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] text-[var(--fg-subtle)] hover:text-white transition-colors border border-stone-750"
           >
             <X className="w-5 h-5" />
           </button>
@@ -339,7 +344,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
 
         <div className="relative z-10 space-y-4">
           {speechState === 'listening' && (
-            <div className="flex flex-col items-center justify-center py-6 px-4 rounded-2xl bg-stone-950/60 border border-rose-500/30 text-center space-y-5">
+            <div className="flex flex-col items-center justify-center py-6 px-4 rounded-2xl bg-[var(--bg-elevated)]/60 border border-rose-500/30 text-center space-y-5">
               <div className="flex items-end justify-center space-x-1.5 h-16 w-full max-w-xs">
                 {audioLevelBars.map((level, idx) => (
                   <div
@@ -355,16 +360,16 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                   <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
                   <span>Listening... Speak your dining query now</span>
                 </div>
-                <p className="text-xs text-stone-400 max-w-sm">
+                <p className="text-xs text-[var(--fg-subtle)] max-w-sm">
                   Mention your preferred cuisine, maximum budget, dietary requirements, or distance.
                 </p>
               </div>
 
-              <div className="w-full min-h-[4rem] p-3 rounded-xl bg-stone-900/90 border border-stone-800 text-sm font-medium text-amber-200 text-left">
+              <div className="w-full min-h-[4rem] p-3 rounded-xl bg-[var(--surface)]/90 border border-[var(--border)] text-sm font-medium text-amber-200 text-left">
                 {currentDisplay ? (
                   <span>&ldquo;{currentDisplay}&rdquo;</span>
                 ) : (
-                  <span className="text-stone-500 italic">Listening for speech...</span>
+                  <span className="text-[var(--fg-subtle)] italic">Listening for speech...</span>
                 )}
               </div>
 
@@ -378,7 +383,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                 </button>
                 <button
                   onClick={handleCancel}
-                  className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-750 text-stone-300 font-semibold text-xs transition-colors"
+                  className="px-4 py-2 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-750 text-[var(--fg-muted)] font-semibold text-xs transition-colors"
                 >
                   Cancel
                 </button>
@@ -388,7 +393,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
 
           {(speechState === 'confirming' || (speechState === 'idle' && transcript)) && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-xs text-stone-400">
+              <div className="flex items-center justify-between text-xs text-[var(--fg-subtle)]">
                 <span className="flex items-center space-x-1.5 text-amber-400 font-semibold">
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Review & Edit Recognized Voice Query:</span>
@@ -405,20 +410,20 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                   onChange={(e) => setTranscript(e.target.value)}
                   rows={3}
                   placeholder="Review or edit your spoken query..."
-                  className="w-full p-3.5 rounded-2xl bg-stone-950 border border-amber-500/40 focus:border-amber-400 text-stone-100 font-medium text-sm sm:text-base focus:outline-none transition-all placeholder-stone-600 shadow-inner"
+                  className="w-full p-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-amber-500/40 focus:border-amber-400 text-fg font-medium text-sm sm:text-base focus:outline-none transition-all placeholder-stone-600 shadow-inner"
                 />
                 {transcript && (
                   <button
                     onClick={handleClearTranscript}
                     title="Clear transcript text"
-                    className="absolute right-3 top-3 text-stone-500 hover:text-stone-300 text-xs px-2 py-0.5 rounded bg-stone-850 hover:bg-stone-800 border border-stone-750 transition-colors"
+                    className="absolute right-3 top-3 text-[var(--fg-subtle)] hover:text-[var(--fg-muted)] text-xs px-2 py-0.5 rounded bg-stone-850 hover:bg-[var(--surface-hover)] border border-stone-750 transition-colors"
                   >
                     Clear
                   </button>
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-stone-850/60 border border-stone-800 text-stone-300 text-xs flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-stone-850/60 border border-[var(--border)] text-[var(--fg-muted)] text-xs flex items-center justify-between gap-3">
                 <div className="flex items-center space-x-2">
                   <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
                   <span className="text-[11px]">
@@ -430,7 +435,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
               <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
                 <button
                   onClick={handleRetry}
-                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-stone-850 hover:bg-stone-800 text-stone-300 hover:text-white text-xs font-semibold border border-stone-750 transition-colors flex items-center justify-center space-x-2"
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] text-[var(--fg-muted)] hover:text-white text-xs font-semibold border border-stone-750 transition-colors flex items-center justify-center space-x-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Re-record Voice</span>
@@ -438,7 +443,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                 <div className="flex items-center space-x-2.5 w-full sm:w-auto">
                   <button
                     onClick={handleCancel}
-                    className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-750 text-stone-300 font-semibold text-xs transition-colors"
+                    className="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-750 text-[var(--fg-muted)] font-semibold text-xs transition-colors"
                   >
                     Cancel
                   </button>
@@ -456,12 +461,12 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
           )}
 
           {speechState === 'error' && (
-            <div className="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/40 text-stone-200 space-y-4">
+            <div className="p-5 rounded-2xl bg-rose-950/30 border border-rose-500/40 text-fg space-y-4">
               <div className="flex items-start space-x-3">
                 <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h4 className="font-semibold text-rose-300 text-sm">Voice Recognition Issue</h4>
-                  <p className="text-xs text-stone-300 leading-relaxed">{errorMessage}</p>
+                  <p className="text-xs text-[var(--fg-muted)] leading-relaxed">{errorMessage}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2 pt-2">
@@ -474,7 +479,7 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
                 </button>
                 <button
                   onClick={handleCancel}
-                  className="px-4 py-2 rounded-xl bg-stone-850 hover:bg-stone-800 text-stone-300 text-xs font-medium border border-stone-750 transition-colors"
+                  className="px-4 py-2 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] text-[var(--fg-muted)] text-xs font-medium border border-stone-750 transition-colors"
                 >
                   Close & Use Typed Search
                 </button>
@@ -483,30 +488,30 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
           )}
 
           {speechState === 'unsupported' && (
-            <div className="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-stone-200 space-y-4">
+            <div className="p-5 rounded-2xl bg-amber-950/30 border border-amber-500/40 text-fg space-y-4">
               <div className="flex items-start space-x-3">
                 <Keyboard className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 <div className="space-y-1">
                   <h4 className="font-semibold text-amber-300 text-sm">Browser Speech Recognition Not Supported</h4>
-                  <p className="text-xs text-stone-300 leading-relaxed">
+                  <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
                     The native Web Speech API is not available in this browser environment. You can use standard keyboard search or try one of the instant example prompts below.
                   </p>
                 </div>
               </div>
               <div className="space-y-2">
-                <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-semibold text-[var(--fg-subtle)] uppercase tracking-wider block">
                   Select an Instant Dining Prompt:
                 </span>
                 <div className="space-y-1.5">
                   {[
                     'Find highly rated vegetarian restaurants within five kilometres under 500 rupees.',
-                    'Romantic rooftop Italian dinner for two under ₹ 2000 in Koramangala.',
+                    `Romantic rooftop Italian dinner for two under ₹ 2000 in ${primaryArea}.`,
                     'Pure Jain food with zero onion and garlic with top ratings.'
                   ].map((sample, idx) => (
                     <button
                       key={idx}
                       onClick={() => handleSampleClick(sample)}
-                      className="w-full text-left p-2.5 rounded-xl bg-stone-850 hover:bg-stone-800 border border-stone-750 text-xs text-stone-300 hover:text-amber-300 transition-colors truncate"
+                      className="w-full text-left p-2.5 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] border border-stone-750 text-xs text-[var(--fg-muted)] hover:text-amber-300 transition-colors truncate"
                     >
                       &ldquo;{sample}&rdquo;
                     </button>
@@ -516,24 +521,24 @@ export const VoiceSearchModal: React.FC<VoiceSearchModalProps> = ({
             </div>
           )}
 
-          <div className="pt-2 border-t border-stone-800">
-            <span className="text-[11px] font-semibold text-stone-400 uppercase tracking-wider block mb-2">
+          <div className="pt-2 border-t border-[var(--border)]">
+            <span className="text-[11px] font-semibold text-[var(--fg-subtle)] uppercase tracking-wider block mb-2">
               Try Speaking or Selecting an Example:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {[
                 'Find highly rated vegetarian restaurants within five kilometres under 500 rupees.',
-                'Romantic rooftop Italian dinner under ₹ 2000 in Koramangala',
+                `Romantic rooftop Italian dinner under ₹ 2000 in ${primaryArea}`,
                 'Authentic Halal biryani with outdoor seating within 10 km',
                 'Pure Jain no-onion-garlic thali spots open now'
               ].map((sample, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSampleClick(sample)}
-                  className="text-left p-2.5 rounded-xl bg-stone-850/70 hover:bg-stone-800 border border-stone-800 text-[11px] text-stone-300 hover:text-amber-300 transition-colors flex items-center justify-between group"
+                  className="text-left p-2.5 rounded-xl bg-stone-850/70 hover:bg-[var(--surface-hover)] border border-[var(--border)] text-[11px] text-[var(--fg-muted)] hover:text-amber-300 transition-colors flex items-center justify-between group"
                 >
                   <span className="truncate pr-2">&ldquo;{sample}&rdquo;</span>
-                  <ArrowRight className="w-3 h-3 text-stone-500 group-hover:text-amber-400 shrink-0" />
+                  <ArrowRight className="w-3 h-3 text-[var(--fg-subtle)] group-hover:text-amber-400 shrink-0" />
                 </button>
               ))}
             </div>

@@ -2,6 +2,7 @@ import http from 'node:http';
 import { AddressInfo } from 'node:net';
 import { app } from '../server.js';
 import { api } from '../src/api/client.js';
+import { db } from '../src/server/db.js';
 
 let passed = 0;
 let failed = 0;
@@ -242,6 +243,41 @@ async function runReservationTests() {
     }
     assert(clientErrorCaught, 'api.bookTable throws error on simulated failure');
 
+    // 7. Cancellation via api.cancelReservation
+    console.log('\n7. Table Reservation Cancellation:');
+    const cancelTarget = await api.bookTable({
+      restaurantId: 'rest-blr-01',
+      restaurantName: 'Truffles & Herbs Bistro',
+      date: futureDateStr,
+      timeSlot: '6:30 PM',
+      partySize: 2,
+      guestName: 'Cancel Test User',
+      guestEmail: 'kiran413kiranmayee@gmail.com',
+      guestPhone: '+91 98765 43210'
+    });
+    assert(!!cancelTarget.reservationId, 'Successfully booked reservation for cancellation test');
+
+    const cancelResult = await api.cancelReservation(cancelTarget.reservationId);
+    assert(cancelResult.success === true, 'api.cancelReservation returns success: true');
+
+    const remainingReservations = await api.getUserReservations();
+    const stillPresent = remainingReservations.some((r) => r.reservationId === cancelTarget.reservationId);
+    assert(!stillPresent, 'Cancelled reservation is removed from user reservations list');
+
+    // 8. Cancellation via confirmationCode fallback
+    const cancelTarget2 = await api.bookTable({
+      restaurantId: 'rest-blr-02',
+      restaurantName: 'Sattvam',
+      date: futureDateStr,
+      timeSlot: '7:00 PM',
+      partySize: 2,
+      guestName: 'Cancel Test User 2',
+      guestEmail: 'kiran413kiranmayee@gmail.com',
+      guestPhone: '+91 98765 43210'
+    });
+    const cancelResult2 = await api.cancelReservation(cancelTarget2.confirmationCode);
+    assert(cancelResult2.success === true, 'api.cancelReservation succeeds when passing confirmation code');
+
     console.log('\n======================================================');
     console.log(`  Table Reservation Tests: ${passed} Passed, ${failed} Failed`);
     console.log('======================================================\n');
@@ -249,6 +285,10 @@ async function runReservationTests() {
     if (failed > 0) process.exit(1);
     process.exit(0);
   } finally {
+    // Clean up test reservations
+    if ((db as any).data.reservations) {
+      (db as any).data.reservations = (db as any).data.reservations.filter((r: any) => r.guestPhone !== '+91 98765 43210');
+    }
     server.close();
   }
 }

@@ -7,10 +7,14 @@
     "dev": "tsx server.ts",
     "build": "vite build",
     "start": "tsx server.ts",
-    "test": "tsx test/reviewsAndRanking.test.ts && tsx test/googlePlacesMock.test.ts && tsx test/authAndAuthorization.test.ts && tsx test/tableReservation.test.ts",
+    "import:dataset": "tsx scripts/importDataset.ts",
+    "deduplicate:dataset": "tsx scripts/deduplicateRestaurants.ts",
+    "test": "tsx test/reviewsAndRanking.test.ts && tsx test/googlePlacesMock.test.ts && tsx test/authAndAuthorization.test.ts && tsx test/tableReservation.test.ts && tsx test/realTimePlacesDiscovery.test.ts && tsx test/restaurantSearchAndDataset.test.ts && tsx test/ragPipelineAuditAndRepairs.test.ts && tsx test/conversationalAssistant.test.ts && tsx test/adminAndRoles.test.ts && tsx test/publicViewSanitizer.test.ts && tsx test/contextNotifications.test.ts && tsx test/realAuthentication.test.ts && tsx test/authorizationAndRbac.test.ts && tsx test/realtimeAndPushNotifications.test.ts && tsx test/timeAndWeatherNotifications.test.ts && tsx test/liveLocationDetection.test.ts && tsx test/dishSearchAndMenu.test.ts && tsx test/groupPlan.test.ts && tsx test/localization.test.ts && tsx test/groupPlanOptionRemoval.test.ts && tsx test/budgetFilter.test.ts && tsx test/splitBill.test.ts && tsx test/streaksAndBadges.test.ts && tsx test/smartDineWrapped.test.ts && tsx test/liveGroupMap.test.ts && tsx test/layoutAndRouting.test.ts && tsx test/ownerLoginAndManagement.test.ts && tsx test/ownerTenantIsolation.test.ts && tsx test/ownerReservationsAndCapacity.test.ts && tsx test/ownerMenuOffersAnalytics.test.ts && tsx test/entryPointsAndCustomerIsolation.test.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('server.js', { force: true })\"",
+    "lint": "tsc --noEmit",
+    "i18n:check": "tsx scripts/checkI18n.ts",
+    "theme:check": "tsx scripts/checkThemeContrast.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -22,18 +26,22 @@
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "react-is": "^19.0.0",
+    "react-router-dom": "^7.18.5",
     "recharts": "^3.10.1",
-    "vite": "^8.3.0"
+    "vite": "^8.3.0",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }

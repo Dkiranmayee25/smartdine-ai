@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 840" width="1100" height="840" style="background:#121215;font-family:'Inter',system-ui,-apple-system,sans-serif;">
+  <defs>
+    <linearGradient id="gradAmber" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <linearGradient id="gradEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="gradPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#6D28D9" />
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#F59E0B" />
+    </marker>
+    <marker id="arrowMuted" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#52525B" />
+    </marker>
+  </defs>
+
+  <!-- Title & Header -->
+  <text x="50" y="48" font-size="22" font-weight="700" fill="#FFFFFF">SmartDine AI — 12-Stage Grounded RAG Pipeline</text>
+  <text x="50" y="74" font-size="13" font-weight="400" fill="#A1A1AA">Observable Spatial Retrieval-Augmented Generation Architecture with Stage 11 Anti-Hallucination Audit</text>
+
+  <!-- Telemetry Metrics Bar (Top Right) -->
+  <g transform="translate(620, 28)">
+    <rect x="0" y="0" width="430" height="52" rx="10" fill="#1C1C22" stroke="#2E2E38" stroke-width="1" />
+    <text x="20" y="24" font-size="10" font-weight="600" fill="#71717A" letter-spacing="0.5">COMPLIANCE</text>
+    <text x="20" y="42" font-size="13" font-weight="700" fill="#10B981">100.0% Strict</text>
+
+    <text x="125" y="24" font-size="10" font-weight="600" fill="#71717A" letter-spacing="0.5">HALLUCINATION</text>
+    <text x="125" y="42" font-size="13" font-weight="700" fill="#10B981">0.0% (Zero)</text>
+
+    <text x="245" y="24" font-size="10" font-weight="600" fill="#71717A" letter-spacing="0.5">CATALOG SEARCH</text>
+    <text x="245" y="42" font-size="13" font-weight="700" fill="#F59E0B">&lt; 25 ms</text>
+
+    <text x="355" y="24" font-size="10" font-weight="600" fill="#71717A" letter-spacing="0.5">FALLBACK</text>
+    <text x="355" y="42" font-size="13" font-weight="700" fill="#3B82F6">12–25 ms</text>
+  </g>
+
+  <!-- ==================== PHASE 1: INGESTION & INTENT ==================== -->
+  <g transform="translate(50, 110)">
+    <!-- Column Container -->
+    <rect x="0" y="0" width="225" height="690" rx="12" fill="#18181E" stroke="#272730" stroke-width="1" />
+    <rect x="0" y="0" width="225" height="38" rx="12" fill="#202028" />
+    <rect x="0" y="26" width="225" height="12" fill="#202028" />
+    <circle cx="20" cy="19" r="6" fill="#3B82F6" />
+    <text x="34" y="23" font-size="12" font-weight="700" fill="#E4E4E7">PHASE I: INGESTION</text>
+
+    <!-- Stage 1 -->
+    <g transform="translate(14, 52)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="125" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#3B82F6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="44" y="28" font-size="12" font-weight="700" fill="#F4F4F5">QUERY_RECEIVED</text>
+      <text x="12" y="56" font-size="10.5" fill="#A1A1AA">• Client query ingestion</text>
+      <text x="12" y="74" font-size="10.5" fill="#A1A1AA">• Strip control characters</text>
+      <text x="12" y="92" font-size="10.5" fill="#A1A1AA">• Telemetry timer init</text>
+      <rect x="12" y="102" width="60" height="15" rx="3" fill="#272733" />
+      <text x="16" y="113" font-size="9" font-weight="600" fill="#93C5FD">&lt; 1 ms</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="184" x2="112" y2="198" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 2 -->
+    <g transform="translate(14, 204)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="125" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#3B82F6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">VOICE_TRANSCRIPT</text>
+      <text x="12" y="56" font-size="10.5" fill="#A1A1AA">• Web Speech API capture</text>
+      <text x="12" y="74" font-size="10.5" fill="#A1A1AA">• Confidence scoring (0.98)</text>
+      <text x="12" y="92" font-size="10.5" fill="#A1A1AA">• Skipped for text input</text>
+      <rect x="12" y="102" width="88" height="15" rx="3" fill="#272733" />
+      <text x="16" y="113" font-size="9" font-weight="600" fill="#93C5FD">Native Browser</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="336" x2="112" y2="350" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 3 -->
+    <g transform="translate(14, 356)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="140" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#3B82F6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">CONSTRAINT_EXTRACT</text>
+      <text x="12" y="56" font-size="10.5" fill="#A1A1AA">• Dietary (veg, jain, halal)</text>
+      <text x="12" y="74" font-size="10.5" fill="#A1A1AA">• Budget tiers (₹100–₹4000)</text>
+      <text x="12" y="92" font-size="10.5" fill="#A1A1AA">• Cuisine &amp; ambience tags</text>
+      <text x="12" y="110" font-size="10.5" fill="#A1A1AA">• Intent regex fallback</text>
+      <rect x="12" y="117" width="80" height="15" rx="3" fill="#272733" />
+      <text x="16" y="128" font-size="9" font-weight="600" fill="#93C5FD">Deterministic</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="503" x2="112" y2="517" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 4 -->
+    <g transform="translate(14, 523)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="140" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#3B82F6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">LOCATION_RESOLVE</text>
+      <text x="12" y="56" font-size="10.5" fill="#A1A1AA">• Locality text gazetteer</text>
+      <text x="12" y="74" font-size="10.5" fill="#A1A1AA">• Live GPS coords (WGS 84)</text>
+      <text x="12" y="92" font-size="10.5" fill="#A1A1AA">• Bengaluru centroid fallb.</text>
+      <text x="12" y="110" font-size="10.5" fill="#A1A1AA">• Reverse geocode cache</text>
+      <rect x="12" y="117" width="65" height="15" rx="3" fill="#272733" />
+      <text x="16" y="128" font-size="9" font-weight="600" fill="#93C5FD">Sub-meter</text>
+    </g>
+  </g>
+
+  <!-- Connecting Path Phase 1 -> Phase 2 -->
+  <path d="M 275 450 L 305 450" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- ==================== PHASE 2: RETRIEVAL & HARD FILTERING ==================== -->
+  <g transform="translate(305, 110)">
+    <rect x="0" y="0" width="225" height="690" rx="12" fill="#18181E" stroke="#272730" stroke-width="1" />
+    <rect x="0" y="0" width="225" height="38" rx="12" fill="#202028" />
+    <rect x="0" y="26" width="225" height="12" fill="#202028" />
+    <circle cx="20" cy="19" r="6" fill="#F59E0B" />
+    <text x="34" y="23" font-size="12" font-weight="700" fill="#E4E4E7">PHASE II: FILTERING</text>
+
+    <!-- Stage 5 -->
+    <g transform="translate(14, 52)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="260" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#F59E0B" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">RESTAURANT_RETRIEVAL</text>
+      
+      <rect x="12" y="48" width="173" height="36" rx="6" fill="#262633" />
+      <text x="20" y="64" font-size="10" font-weight="600" fill="#FCD34D">INPUT CATALOG</text>
+      <text x="20" y="78" font-size="11" font-weight="700" fill="#FFFFFF">9,714 Canonical Venues</text>
+
+      <text x="12" y="108" font-size="10.5" fill="#A1A1AA">• Spatial bounding box</text>
+      <text x="12" y="126" font-size="10.5" fill="#A1A1AA">• Great-circle Haversine</text>
+      <text x="12" y="144" font-size="10.5" fill="#A1A1AA">• Keyword pre-filter</text>
+      <text x="12" y="162" font-size="10.5" fill="#A1A1AA">• Adaptive radius widen</text>
+
+      <rect x="12" y="180" width="173" height="40" rx="6" fill="#272738" stroke="#3B3B4F" stroke-width="1" />
+      <text x="20" y="196" font-size="10" font-weight="600" fill="#93C5FD">CANDIDATE POOL (C)</text>
+      <text x="20" y="212" font-size="12" font-weight="700" fill="#60A5FA">30 – 50 Venues</text>
+
+      <rect x="12" y="232" width="70" height="15" rx="3" fill="#272733" />
+      <text x="16" y="243" font-size="9" font-weight="600" fill="#FCD34D">15 – 25 ms</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="320" x2="112" y2="340" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 6 -->
+    <g transform="translate(14, 350)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="315" rx="8" fill="#1F1F27" stroke="#10B981" stroke-width="1.5" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#10B981" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#34D399">HARD_FILTERING</text>
+      
+      <rect x="12" y="46" width="173" height="32" rx="5" fill="#064E3B" />
+      <text x="20" y="60" font-size="9.5" font-weight="700" fill="#A7F3D0">NON-NEGOTIABLE SAFETY</text>
+      <text x="20" y="72" font-size="9" fill="#D1FAE5">Deterministic Set-Theory</text>
+
+      <text x="12" y="98" font-size="10.5" font-weight="600" fill="#E4E4E7">Strict Elimination Predicates:</text>
+      <text x="12" y="118" font-size="10" fill="#A1A1AA">✕ Non-veg if pureVeg asked</text>
+      <text x="12" y="136" font-size="10" fill="#A1A1AA">✕ Non-Jain if Jain asked</text>
+      <text x="12" y="154" font-size="10" fill="#A1A1AA">✕ Non-Halal if Halal asked</text>
+      <text x="12" y="172" font-size="10" fill="#A1A1AA">✕ Cost &gt; 2 × BudgetMax</text>
+      <text x="12" y="190" font-size="10" fill="#A1A1AA">✕ Distance &gt; RadiusMax</text>
+
+      <rect x="12" y="210" width="173" height="42" rx="6" fill="#132E27" stroke="#059669" stroke-width="1" />
+      <text x="20" y="226" font-size="10" font-weight="700" fill="#34D399">SURVIVING SUBSET (F)</text>
+      <text x="20" y="243" font-size="13" font-weight="700" fill="#10B981">100% Compliant Set</text>
+
+      <text x="12" y="274" font-size="10" font-weight="600" fill="#34D399">✓ Zero Leakage Guarantee</text>
+      <rect x="12" y="288" width="75" height="15" rx="3" fill="#064E3B" />
+      <text x="16" y="299" font-size="9" font-weight="600" fill="#6EE7B7">100.0% Verified</text>
+    </g>
+  </g>
+
+  <!-- Connecting Path Phase 2 -> Phase 3 -->
+  <path d="M 530 450 L 560 450" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- ==================== PHASE 3: SCORING & EVIDENCE ==================== -->
+  <g transform="translate(560, 110)">
+    <rect x="0" y="0" width="225" height="690" rx="12" fill="#18181E" stroke="#272730" stroke-width="1" />
+    <rect x="0" y="0" width="225" height="38" rx="12" fill="#202028" />
+    <rect x="0" y="26" width="225" height="12" fill="#202028" />
+    <circle cx="20" cy="19" r="6" fill="#8B5CF6" />
+    <text x="34" y="23" font-size="12" font-weight="700" fill="#E4E4E7">PHASE III: SCORING</text>
+
+    <!-- Stage 7 -->
+    <g transform="translate(14, 52)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="185" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#8B5CF6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">TF_IDF_RANKING</text>
+      <text x="12" y="54" font-size="10.5" fill="#A1A1AA">• Candidate vector space</text>
+      <text x="12" y="72" font-size="10.5" fill="#A1A1AA">• Culinary stopword filter</text>
+      <text x="12" y="90" font-size="10.5" fill="#A1A1AA">• Term frequency (TF)</text>
+      <text x="12" y="108" font-size="10.5" fill="#A1A1AA">• Inverse Doc Freq (IDF)</text>
+      <text x="12" y="126" font-size="10.5" fill="#A1A1AA">• Cosine Similarity [0–100]</text>
+      
+      <rect x="12" y="138" width="173" height="32" rx="4" fill="#2E243D" />
+      <text x="20" y="152" font-size="9.5" font-weight="600" fill="#C4B5FD">BAYESIAN RATING PRIOR</text>
+      <text x="20" y="164" font-size="9" fill="#A78BFA">m = 3,  μ = 4.0 (Global mean)</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="245" x2="112" y2="260" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 8 -->
+    <g transform="translate(14, 268)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="175" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#8B5CF6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">COMPOSITE_SCORE</text>
+
+      <text x="12" y="52" font-size="10" font-weight="600" fill="#DDD6FE">Multi-Criteria Utility Formula:</text>
+      <text x="12" y="70" font-size="9.5" fill="#A1A1AA">0.20 Dietary + 0.18 Cuisine</text>
+      <text x="12" y="86" font-size="9.5" fill="#A1A1AA">0.16 TF-IDF + 0.16 Rating</text>
+      <text x="12" y="102" font-size="9.5" fill="#A1A1AA">0.12 Budget + 0.10 Distance</text>
+      <text x="12" y="118" font-size="9.5" fill="#A1A1AA">0.04 Ambience + 0.04 Occasion</text>
+      <text x="12" y="136" font-size="10.5" fill="#A1A1AA">• Personalization boost</text>
+
+      <rect x="12" y="148" width="65" height="15" rx="3" fill="#2E243D" />
+      <text x="16" y="159" font-size="9" font-weight="600" fill="#C4B5FD">&lt; 4 ms</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="112" y1="451" x2="112" y2="466" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 9 -->
+    <g transform="translate(14, 474)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="197" height="190" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#8B5CF6" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">9</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">EVIDENCE_PREPARATION</text>
+      <text x="12" y="54" font-size="10.5" fill="#A1A1AA">• Select Top-k (k = 5)</text>
+      <text x="12" y="72" font-size="10.5" fill="#A1A1AA">• Compile fact block (E):</text>
+      
+      <rect x="12" y="82" width="173" height="75" rx="5" fill="#1A1A24" stroke="#2D2D3D" stroke-width="1" />
+      <text x="18" y="98" font-size="9" font-family="monospace" fill="#FCD34D">[EVIDENCE BLOCK]</text>
+      <text x="18" y="112" font-size="9" font-family="monospace" fill="#E4E4E7">id: rest-blr-01</text>
+      <text x="18" y="126" font-size="9" font-family="monospace" fill="#E4E4E7">cuisine: Pure Veg Udupi</text>
+      <text x="18" y="140" font-size="9" font-family="monospace" fill="#E4E4E7">bayesRating: 4.8 | cost: ₹300</text>
+
+      <rect x="12" y="166" width="95" height="15" rx="3" fill="#2E243D" />
+      <text x="16" y="177" font-size="9" font-weight="600" fill="#C4B5FD">Verified Evidence</text>
+    </g>
+  </g>
+
+  <!-- Connecting Path Phase 3 -> Phase 4 -->
+  <path d="M 785 450 L 815 450" fill="none" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- ==================== PHASE 4: SYNTHESIS & AUDIT ==================== -->
+  <g transform="translate(815, 110)">
+    <rect x="0" y="0" width="235" height="690" rx="12" fill="#18181E" stroke="#272730" stroke-width="1" />
+    <rect x="0" y="0" width="235" height="38" rx="12" fill="#202028" />
+    <rect x="0" y="26" width="235" height="12" fill="#202028" />
+    <circle cx="20" cy="19" r="6" fill="#10B981" />
+    <text x="34" y="23" font-size="12" font-weight="700" fill="#E4E4E7">PHASE IV: SYNTHESIS &amp; AUDIT</text>
+
+    <!-- Stage 10 -->
+    <g transform="translate(14, 52)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="207" height="185" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#10B981" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">10</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">GEMINI_SYNTHESIS</text>
+      <text x="12" y="54" font-size="10.5" fill="#A1A1AA">• Google Gemini 2.5 Flash</text>
+      <text x="12" y="72" font-size="10.5" fill="#A1A1AA">• Injected Evidence (E)</text>
+      <text x="12" y="90" font-size="10.5" fill="#A1A1AA">• Grounded natural summary</text>
+      <text x="12" y="108" font-size="10.5" fill="#A1A1AA">• Latency: 800–1400 ms</text>
+
+      <rect x="12" y="122" width="183" height="48" rx="5" fill="#2E241F" stroke="#F59E0B" stroke-width="1" />
+      <text x="18" y="137" font-size="9.5" font-weight="700" fill="#FCD34D">DETERMINISTIC FALLBACK</text>
+      <text x="18" y="151" font-size="9" fill="#FEF3C7">Bypasses API if key missing</text>
+      <text x="18" y="163" font-size="9" font-weight="600" fill="#F59E0B">Execution: 12–25 ms</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="117" y1="245" x2="117" y2="260" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 11 (AUDIT - HIGHLIGHTED) -->
+    <g transform="translate(14, 268)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="207" height="235" rx="8" fill="#1E1925" stroke="#A855F7" stroke-width="2" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#A855F7" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">11</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#E9D5FF">VALIDATION_AUDIT</text>
+
+      <rect x="12" y="44" width="183" height="26" rx="4" fill="#3B1D54" />
+      <text x="18" y="61" font-size="9.5" font-weight="700" fill="#F3E8FF">ANTI-HALLUCINATION GUARD</text>
+
+      <text x="12" y="88" font-size="10" font-weight="600" fill="#D8B4FE">Programmatic Audit Actions:</text>
+      <text x="12" y="106" font-size="10" fill="#A1A1AA">1. Regex parse emitted IDs</text>
+      <text x="12" y="124" font-size="10" fill="#A1A1AA">2. Cross-check against F</text>
+      <text x="12" y="142" font-size="10" fill="#A1A1AA">3. Scrub unverified venues</text>
+      <text x="12" y="160" font-size="10" fill="#A1A1AA">4. Guarantee 100% database match</text>
+
+      <rect x="12" y="176" width="183" height="42" rx="5" fill="#1E2E23" stroke="#10B981" stroke-width="1" />
+      <text x="20" y="193" font-size="10" font-weight="700" fill="#34D399">AUDIT VERDICT</text>
+      <text x="20" y="209" font-size="12" font-weight="700" fill="#10B981">0.0% Hallucination Rate</text>
+    </g>
+
+    <!-- Connecting Arrow -->
+    <line x1="117" y1="510" x2="117" y2="525" stroke="#52525B" stroke-width="1.5" marker-end="url(#arrowMuted)" />
+
+    <!-- Stage 12 -->
+    <g transform="translate(14, 533)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="207" height="135" rx="8" fill="#1F1F27" stroke="#32323E" stroke-width="1" />
+      <rect x="12" y="12" width="24" height="24" rx="6" fill="#10B981" />
+      <text x="24" y="28" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">12</text>
+      <text x="44" y="28" font-size="11" font-weight="700" fill="#F4F4F5">RECOMMENDATIONS_READY</text>
+      <text x="12" y="56" font-size="10.5" fill="#A1A1AA">• Verified restaurant cards</text>
+      <text x="12" y="74" font-size="10.5" fill="#A1A1AA">• Trade-off notes rendered</text>
+      <text x="12" y="92" font-size="10.5" fill="#A1A1AA">• Client hydration &amp; visualizer</text>
+      <rect x="12" y="104" width="105" height="15" rx="3" fill="#064E3B" />
+      <text x="16" y="115" font-size="9" font-weight="600" fill="#6EE7B7">Delivery to Client</text>
+    </g>
+  </g>
+
+  <!-- Footer / Bottom Note -->
+  <text x="50" y="820" font-size="11" fill="#71717A">SmartDine AI Architectural Specification • Department of Computer Science &amp; Engineering, Presidency University, Bengaluru (2026-27)</text>
+</svg>

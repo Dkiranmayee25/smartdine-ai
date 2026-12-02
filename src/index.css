@@ -1,1 +1,461 @@
 @import "tailwindcss";
+@import "./components/romantic/romantic.css";
+
+/* Map Tailwind v4 dark: variant to dark themes ([data-theme="night"], [data-theme="romantic"], .dark) */
+@custom-variant dark (&:where([data-theme="night"], [data-theme="night"] *, [data-theme="romantic"], [data-theme="romantic"] *, .dark, .dark *));
+
+@layer base {
+  /* Default Fallback / Night Theme */
+  :root,
+  [data-theme="night"] {
+    color-scheme: dark;
+    --bg: #0b0a09;
+    --bg-elevated: #151311;
+    --surface: #1a1715;
+    --surface-hover: #24201c;
+    --border: #2e2824;
+    --border-subtle: #221e1a;
+    --fg: #f7f6f4;
+    --fg-muted: #d1cac3;
+    --fg-subtle: #998f86;
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-fg: #0c0a09;
+    --success: #16a34a;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --focus-ring: rgba(245, 158, 11, 0.85);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.6), 0 0 16px -2px rgba(245, 158, 11, 0.08);
+    --shadow-lg: 0 20px 40px -8px rgba(0, 0, 0, 0.8), 0 0 30px -4px rgba(245, 158, 11, 0.12);
+    --overlay: rgba(0, 0, 0, 0.82);
+    --radius-card: 1.25rem;
+    --radius-button: 0.75rem;
+    --font-display: 'Playfair Display', Georgia, 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --hero-gradient: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(217, 119, 6, 0.16), transparent 70%), radial-gradient(ellipse 60% 40% at 95% 100%, rgba(180, 83, 9, 0.10), transparent 60%);
+    --card-gradient: linear-gradient(180deg, #1f1b18 0%, #171412 100%);
+    --scrim-gradient: linear-gradient(180deg, rgba(11, 10, 9, 0) 0%, rgba(11, 10, 9, 0.88) 100%);
+    --chart-1: #f59e0b;
+    --chart-2: #fb923c;
+    --chart-3: #10b981;
+    --chart-4: #38bdf8;
+    --chart-5: #a78bfa;
+    --chart-6: #f472b6;
+    --pure-veg: #16a34a;
+    --non-veg: #ef4444;
+    --star-yellow: #f59e0b;
+    --photo-filter: brightness(0.92);
+  }
+
+  /* DAYLIGHT THEME: Clean, bright, airy morning cafe */
+  [data-theme="daylight"] {
+    color-scheme: light;
+    --bg: #fcfbfa;
+    --bg-elevated: #ffffff;
+    --surface: #ffffff;
+    --surface-hover: #f5f3f0;
+    --border: #e7e3dc;
+    --border-subtle: #f0ece6;
+    --fg: #1c1917;
+    --fg-muted: #44403c;
+    --fg-subtle: #78716c;
+    --accent: #c2410c;
+    --accent-hover: #9a3412;
+    --accent-fg: #ffffff;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #dc2626;
+    --focus-ring: #c2410c;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 16px -2px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
+    --shadow-lg: 0 12px 32px -4px rgba(28, 25, 23, 0.12), 0 4px 12px -2px rgba(28, 25, 23, 0.06);
+    --overlay: rgba(28, 25, 23, 0.52);
+    --radius-card: 1.25rem;
+    --radius-button: 0.75rem;
+    --font-display: 'Playfair Display', Georgia, 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --hero-gradient: radial-gradient(ellipse 80% 60% at 50% -15%, rgba(224, 90, 27, 0.12), transparent 70%), radial-gradient(ellipse 50% 40% at 95% 100%, rgba(245, 158, 11, 0.08), transparent 60%);
+    --card-gradient: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
+    --scrim-gradient: linear-gradient(180deg, rgba(28, 25, 23, 0) 0%, rgba(28, 25, 23, 0.78) 100%);
+    --chart-1: #e05a1b;
+    --chart-2: #d97706;
+    --chart-3: #059669;
+    --chart-4: #2563eb;
+    --chart-5: #7c3aed;
+    --chart-6: #db2777;
+    --pure-veg: #15803d;
+    --non-veg: #dc2626;
+    --star-yellow: #d97706;
+    --photo-filter: none;
+  }
+
+  /* Automatically adopt daylight theme when browser prefers light mode and no theme is forced */
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="night"]):not([data-theme="cozy"]):not([data-theme="romantic"]) {
+      color-scheme: light;
+      --bg: #fcfbfa;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-hover: #f5f3f0;
+      --border: #e7e3dc;
+      --border-subtle: #f0ece6;
+      --fg: #1c1917;
+      --fg-muted: #44403c;
+      --fg-subtle: #78716c;
+      --accent: #c2410c;
+      --accent-hover: #9a3412;
+      --accent-fg: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --danger: #dc2626;
+      --focus-ring: #c2410c;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 4px 16px -2px rgba(28, 25, 23, 0.08), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
+      --shadow-lg: 0 12px 32px -4px rgba(28, 25, 23, 0.12), 0 4px 12px -2px rgba(28, 25, 23, 0.06);
+      --overlay: rgba(28, 25, 23, 0.52);
+      --radius-card: 1.25rem;
+      --radius-button: 0.75rem;
+      --font-display: 'Playfair Display', Georgia, 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --hero-gradient: radial-gradient(ellipse 80% 60% at 50% -15%, rgba(224, 90, 27, 0.12), transparent 70%), radial-gradient(ellipse 50% 40% at 95% 100%, rgba(245, 158, 11, 0.08), transparent 60%);
+      --card-gradient: linear-gradient(180deg, #ffffff 0%, #faf8f5 100%);
+      --scrim-gradient: linear-gradient(180deg, rgba(28, 25, 23, 0) 0%, rgba(28, 25, 23, 0.78) 100%);
+      --chart-1: #e05a1b;
+      --chart-2: #d97706;
+      --chart-3: #059669;
+      --chart-4: #2563eb;
+      --chart-5: #7c3aed;
+      --chart-6: #db2777;
+      --pure-veg: #15803d;
+      --non-veg: #dc2626;
+      --star-yellow: #d97706;
+      --photo-filter: none;
+    }
+  }
+
+  /* COZY THEME: Warm creamy parchment/latte, terracotta, caramel */
+  [data-theme="cozy"] {
+    color-scheme: light;
+    --bg: #f5ede2;
+    --bg-elevated: #faf5ee;
+    --surface: #fffcf7;
+    --surface-hover: #f3ebe0;
+    --border: #ded2c1;
+    --border-subtle: #eae0d3;
+    --fg: #2c2118;
+    --fg-muted: #5a4738;
+    --fg-subtle: #766352;
+    --accent: #b44315;
+    --accent-hover: #9a3412;
+    --accent-fg: #ffffff;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #dc2626;
+    --focus-ring: #b44315;
+    --shadow-sm: 0 2px 4px rgba(74, 52, 36, 0.06);
+    --shadow-md: 0 6px 20px -3px rgba(74, 52, 36, 0.10), 0 2px 8px -1px rgba(194, 87, 43, 0.06);
+    --shadow-lg: 0 16px 36px -6px rgba(74, 52, 36, 0.14), 0 4px 14px -2px rgba(194, 87, 43, 0.10);
+    --overlay: rgba(44, 33, 24, 0.58);
+    --radius-card: 1.75rem;
+    --radius-button: 1rem;
+    --font-display: 'Fraunces', Georgia, 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --hero-gradient: radial-gradient(ellipse 80% 60% at 50% -15%, rgba(194, 87, 43, 0.14), transparent 70%), radial-gradient(ellipse 60% 40% at 90% 90%, rgba(138, 117, 99, 0.12), transparent 60%);
+    --card-gradient: linear-gradient(180deg, #fffcf7 0%, #fbf6ee 100%);
+    --scrim-gradient: linear-gradient(180deg, rgba(44, 33, 24, 0) 0%, rgba(44, 33, 24, 0.82) 100%);
+    --chart-1: #c2572b;
+    --chart-2: #d97706;
+    --chart-3: #65a30d;
+    --chart-4: #0d9488;
+    --chart-5: #b45309;
+    --chart-6: #be185d;
+    --pure-veg: #15803d;
+    --non-veg: #dc2626;
+    --star-yellow: #d97706;
+    --photo-filter: sepia(0.06) brightness(0.96);
+  }
+
+  /* ROMANTIC THEME: Midnight-plum velvet, rose-gold, blush, champagne */
+  [data-theme="romantic"] {
+    color-scheme: dark;
+    --bg: #150d18;
+    --bg-elevated: #1e1423;
+    --surface: #25182b;
+    --surface-hover: #32213a;
+    --border: #422b4c;
+    --border-subtle: #2e1e36;
+    --fg: #fbf5fa;
+    --fg-muted: #dfc7d9;
+    --fg-subtle: #a68ba2;
+    --accent: #e27b9b;
+    --accent-hover: #f09ab5;
+    --accent-fg: #180b19;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #f43f5e;
+    --focus-ring: rgba(226, 123, 155, 0.9);
+    --shadow-sm: 0 2px 6px rgba(18, 9, 21, 0.5);
+    --shadow-md: 0 8px 26px -4px rgba(18, 9, 21, 0.65), 0 0 20px -2px rgba(226, 123, 155, 0.12);
+    --shadow-lg: 0 20px 44px -8px rgba(18, 9, 21, 0.85), 0 0 35px -4px rgba(226, 123, 155, 0.18);
+    --overlay: rgba(15, 8, 17, 0.85);
+    --radius-card: 1.5rem;
+    --radius-button: 0.875rem;
+    --font-display: 'Cormorant Garamond', Georgia, 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Tamil', 'Noto Sans Kannada', serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --hero-gradient: radial-gradient(ellipse 80% 55% at 50% -15%, rgba(226, 123, 155, 0.18), transparent 70%), radial-gradient(ellipse 60% 40% at 95% 100%, rgba(162, 28, 77, 0.14), transparent 60%);
+    --card-gradient: linear-gradient(180deg, #281a2e 0%, #1f1424 100%);
+    --scrim-gradient: linear-gradient(180deg, rgba(21, 13, 24, 0) 0%, rgba(21, 13, 24, 0.88) 100%);
+    --chart-1: #e27b9b;
+    --chart-2: #f43f5e;
+    --chart-3: #fb7185;
+    --chart-4: #c084fc;
+    --chart-5: #f59e0b;
+    --chart-6: #2dd4bf;
+    --pure-veg: #10b981;
+    --non-veg: #f43f5e;
+    --star-yellow: #f59e0b;
+    --photo-filter: brightness(0.92) contrast(1.04);
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image: var(--hero-gradient);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    color: var(--fg);
+  }
+
+  /* Ensure text headings, labels, and inputs adhere to theme fg by default */
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--fg);
+  }
+
+  input, select, textarea {
+    color: var(--fg);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--fg-subtle);
+  }
+
+  /* Cozy subtle paper grain texture */
+  [data-theme="cozy"] body:not([data-reduce-effects="true"]) {
+    background-image: var(--hero-gradient), radial-gradient(#d3c5b4 0.75px, transparent 0.75px);
+    background-size: auto, 14px 14px;
+  }
+
+  /* High contrast media query respect */
+  @media (prefers-contrast: more) {
+    :root, [data-theme] {
+      --border: #000000;
+      --border-subtle: #333333;
+      --fg-subtle: var(--fg);
+      --focus-ring: #000000;
+    }
+    [data-theme="night"], [data-theme="romantic"] {
+      --border: #ffffff;
+      --border-subtle: #cccccc;
+      --focus-ring: #ffffff;
+    }
+  }
+
+  /* Reduce effects setting */
+  [data-reduce-effects="true"] * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  [data-reduce-effects="true"] body {
+    background-image: none !important;
+  }
+
+  .font-serif {
+    font-family: var(--font-display);
+  }
+
+  .font-sans {
+    font-family: var(--font-body);
+  }
+
+  /* Accessible focus states with theme-specific focus ring */
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Text selection highlight */
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-fg);
+  }
+
+  /* Custom subtle luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+    border: 2px solid var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+
+  img {
+    filter: var(--photo-filter);
+  }
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-focus-ring: var(--focus-ring);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-pure-veg: var(--pure-veg);
+  --color-non-veg: var(--non-veg);
+  --color-star-yellow: var(--star-yellow);
+  --radius-card: var(--radius-card);
+  --radius-button: var(--radius-button);
+
+  /* Stone Palette Aliases so all existing layout classes adapt dynamically */
+  --color-stone-950: var(--bg);
+  --color-stone-900: var(--surface);
+  --color-stone-850: var(--surface-hover);
+  --color-stone-800: var(--border);
+  --color-stone-750: var(--border-subtle);
+  --color-stone-700: var(--border);
+  --color-stone-600: var(--fg-subtle);
+  --color-stone-500: var(--fg-subtle);
+  --color-stone-400: var(--fg-subtle);
+  --color-stone-300: var(--fg-muted);
+  --color-stone-200: var(--fg);
+  --color-stone-100: var(--fg);
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Scrim overlay for photo text contrast */
+.scrim-overlay {
+  background: var(--scrim-gradient);
+}
+
+/* Restrained animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(245, 158, 11, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.22);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.5s infinite ease-in-out;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface) 0%,
+    var(--surface-hover) 50%,
+    var(--surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite;
+}
+
+/* Reduced motion preference respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "SmartDine AI - Intelligent Dining Assistant",
+  "short_name": "SmartDine AI",
+  "description": "Location-aware, dietary-grounded restaurant discovery and table reservation assistant.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1917",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

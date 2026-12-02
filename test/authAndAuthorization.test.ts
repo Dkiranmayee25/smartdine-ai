@@ -32,6 +32,9 @@ async function runAuthTests() {
   const port = (server.address() as AddressInfo).port;
   const baseUrl = `http://127.0.0.1:${port}`;
 
+  let sessionUserA = '';
+  let sessionUserB = '';
+
   try {
     // ---------------------------------------------------------
     // TEST 1: Valid login creates a valid session
@@ -60,7 +63,7 @@ async function runAuthTests() {
     assert(validated?.user.id === loginData.user.id, 'Session correctly maps to the authentic user ID');
     assert(validated?.session.isRevoked === false, 'Session is initially active (not revoked)');
 
-    const sessionUserA = loginData.token;
+    sessionUserA = loginData.token;
 
     // ---------------------------------------------------------
     // TEST 2: Invalid credentials are rejected
@@ -151,7 +154,7 @@ async function runAuthTests() {
     });
     assert(regResB.status === 201, 'User B registration succeeds with HTTP 201');
     const userBData = await regResB.json();
-    const sessionUserB = userBData.token;
+    sessionUserB = userBData.token;
     assert(sessionUserB.startsWith('s_sess_'), 'User B receives unique crypto session token');
 
     // User B writes a review
@@ -170,7 +173,7 @@ async function runAuthTests() {
     const reviewBJson = await reviewResB.json();
     const reviewBId = reviewBJson.review.id;
 
-    // User A attempts to EDIT User B's review -> 403 Forbidden
+    // User A attempts to EDIT User B's review -> 404 Not Found (resource ownership prevents IDOR enumeration)
     const attackEditRes = await fetch(`${baseUrl}/api/restaurants/rest-blr-01/reviews/${reviewBId}`, {
       method: 'PUT',
       headers: {
@@ -182,16 +185,16 @@ async function runAuthTests() {
         comment: 'Malicious modification attempt by User A'
       })
     });
-    assert(attackEditRes.status === 403, 'User A cannot edit User B review: HTTP 403 Forbidden');
+    assert(attackEditRes.status === 404, 'User A cannot edit User B review: HTTP 404 Not Found (prevents existence leaking)');
 
-    // User A attempts to DELETE User B's review -> 403 Forbidden
+    // User A attempts to DELETE User B's review -> 404 Not Found (resource ownership prevents IDOR enumeration)
     const attackDeleteRes = await fetch(`${baseUrl}/api/restaurants/rest-blr-01/reviews/${reviewBId}`, {
       method: 'DELETE',
       headers: {
         Authorization: `Bearer ${sessionUserA}`
       }
     });
-    assert(attackDeleteRes.status === 403, 'User A cannot delete User B review: HTTP 403 Forbidden');
+    assert(attackDeleteRes.status === 404, 'User A cannot delete User B review: HTTP 404 Not Found (prevents existence leaking)');
 
     // User B CAN edit their own review -> 200 OK
     const legitEditRes = await fetch(`${baseUrl}/api/restaurants/rest-blr-01/reviews/${reviewBId}`, {
@@ -298,6 +301,13 @@ async function runAuthTests() {
     if (failed > 0) process.exit(1);
     process.exit(0);
   } finally {
+    // Clean up test user B and test sessions to avoid polluting db
+    if ((db as any).data.users) {
+      (db as any).data.users = (db as any).data.users.filter((u: any) => !u.email.startsWith('user_b_'));
+    }
+    if ((db as any).data.sessions) {
+      (db as any).data.sessions = (db as any).data.sessions.filter((s: any) => s.id !== sessionUserA && s.id !== sessionUserB);
+    }
     server.close();
   }
 }

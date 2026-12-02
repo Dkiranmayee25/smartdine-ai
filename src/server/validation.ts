@@ -289,3 +289,29 @@ export function validateSortByInput(
 
   return { isValid: true, value: sortByRaw };
 }
+
+/**
+ * Lightweight content-safety check for owner-written text:
+ * detects hate, harassment, slurs, and credit card / sensitive number leakage.
+ */
+export function checkContentSafety(text: string): { safe: boolean; reason?: string } {
+  if (!text || typeof text !== 'string') return { safe: true };
+  const lower = text.toLowerCase();
+
+  // Obvious abusive / harassment terms
+  const blockedTerms = ['hate', 'kill', 'terrorist', 'slur', 'harass', 'scam', 'fraud', 'abusive'];
+  for (const term of blockedTerms) {
+    const regex = new RegExp(`\\b${term}\\b`, 'i');
+    if (regex.test(lower)) {
+      return { safe: false, reason: 'Content violates community guidelines (prohibited language).' };
+    }
+  }
+
+  // Credit card pattern
+  const ccPattern = /\b(?:\d{4}[-\s]?){3}\d{4}\b/;
+  if (ccPattern.test(text)) {
+    return { safe: false, reason: 'Content contains potential financial details.' };
+  }
+
+  return { safe: true };
+}

@@ -11,7 +11,51 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b0a09" />
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('smartdine_theme');
+          var mode = localStorage.getItem('smartdine_theme_mode') || 'manual';
+          var resolved = 'night';
+          if (mode === 'auto') {
+            var hour = new Date().getHours();
+            if (hour >= 6 && hour < 17) {
+              resolved = 'daylight';
+            } else if (hour >= 17 && hour < 21) {
+              resolved = 'cozy';
+            } else {
+              resolved = 'night';
+            }
+          } else if (saved && ['daylight', 'night', 'cozy', 'romantic'].indexOf(saved) !== -1) {
+            resolved = saved;
+          } else {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+              resolved = 'daylight';
+            } else {
+              resolved = 'night';
+            }
+          }
+          document.documentElement.setAttribute('data-theme', resolved);
+          var themeColors = {
+            daylight: '#fcfbfa',
+            night: '#0b0a09',
+            cozy: '#f5ede2',
+            romantic: '#150d18'
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && themeColors[resolved]) {
+            meta.setAttribute('content', themeColors[resolved]);
+          }
+          var reduceEffects = localStorage.getItem('smartdine_reduce_effects');
+          if (reduceEffects === 'true') {
+            document.documentElement.setAttribute('data-reduce-effects', 'true');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

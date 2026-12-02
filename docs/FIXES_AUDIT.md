@@ -1,0 +1,51 @@
+# SmartDine AI: Streaks, Live Location & Places Audit
+
+This audit document investigates the root causes of the three reported issues in SmartDine AI:
+- **A) Broken Streaks**: Visit records, weekly dining streak, explorer streak, badges, Food Passport, Wrapped.
+- **B) Broken Live Location**: LocationContext, useLiveNearby, LocationModal, RestaurantMapView, DiscoveryPage, /api/location/approximate, /api/location/geocode, motion simulator, offline cache.
+- **C) Fixed Places**: Users seeing the same restaurants regardless of location (/api/restaurants/live, grid-cell cache, Google Places provider fallback, dedupe, ranking).
+
+---
+
+## 1. Baseline Verification Status
+- `npm run lint`: **0 errors** (PASSED).
+- `npm test`: **31/31 suites passed** (PASSED).
+- `npm run i18n:check`: **324 keys synchronized** across all 5 languages (`en`, `hi`, `kn`, `te`, `ta`) (PASSED).
+- `npm run theme:check`: **20/20 contrast checks passed** across all 4 themes (PASSED).
+- `npm run build`: **Built successfully** with 0 errors (PASSED).
+
+---
+
+## 2. PART A: STREAKS AUDIT TABLE
+
+| Check | Expected | Actual | Cause | Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| **A1. Source of Truth** | A single unified computation function (`computeStreaks(visits, timezone, now, freezeState)`) used by API, badges, notifications, and Wrapped. | Streaks were computed and cached in an in-memory `Map` inside `StreakAndBadgeService` (`src/server/services/streakAndBadgeService.ts:146-148`), disconnected from actual database reservations. Wrapped (`wrappedService.ts:27`) used a slice of 20 visits and read `weeklyStreak` instead of `longestWeeklyStreak`. | Fragmented state: `streakAndBadgeService` held in-memory maps with hardcoded demo seeds (`seedDemoData`), while database had user visits and reservations. | Create a single pure server-side function `computeStreaks(visits, timezone, now, freezeState)`. Persist visits and streak metadata in database, compute on read, and invalidate cache. |
+| **A2. Timezone & Boundary Handling** | Visits on Sunday 11:30 PM vs Monday 12:30 AM evaluated in the user's local timezone (e.g. `Asia/Kolkata` IST). | `getIsoWeekKey(date)` in `streakAndBadgeService.ts:190-197` called `date.getFullYear()`, `date.getMonth()`, `date.getDate()` using host server runtime time, then wrapped in `Date.UTC`. | Node runtime timezone contaminated ISO calendar week calculations, causing week misallocations at midnight boundaries. | Implement timezone-aware week calculation using `Intl.DateTimeFormat` with the user's specific timezone (default `Asia/Kolkata`). |
+| **A3. Streak Decay on Read** | If weeks elapse without verified dining visits, the streak decays or resets upon reading, consuming a freeze only if exactly 1 week was missed in that month. | Streaks were updated **only** when `updateStreaks()` was invoked upon saving a visit (`streakAndBadgeService.ts:363`). `getStreakData()` returned stored state without checking if weeks had elapsed since `lastWeeklyStreakWeek`. | No elapsed week evaluation on read. If a user stopped dining for 3 months, their streak remained frozen at the old number. | In `computeStreaks()`, evaluate the diff between current week and last visit week. If > 1 week missed, apply 1 freeze if available for that month; if > 2 weeks or no freeze, streak resets to 0. |
+| **A4. Verified Activity Invariant** | Unverified activity (searches, saves, unconfirmed or unattended reservations) must never increment streaks. | `autoCompletePastReservations()` in `server.ts:2705-2717` automatically marked any reservation whose time passed as `completed` and auto-verified a visit without confirming actual attendance! | Background timer auto-verified elapsed table reservations without customer or restaurant confirmation. | Only verified visits (explicit attendance check-in, geofence at restaurant, or verified review) award streak credit. Unattended bookings must not auto-generate visits. |
+| **A5. Explorer Streak Logic** | Increments only when dining at a genuinely new restaurant (never before visited) or new cuisine within 14 days. | `updateStreaks()` checked `visitsToThisRestaurant.length === 1`, but did not track unique cuisines, and relied on in-memory visits array that reset on server reload. | In-memory visits history was wiped on server restarts, making all restaurants appear "new" after a reboot. | Compute explorer streak from complete verified visit history in database, checking unique restaurant IDs and cuisines within a rolling 14-day window. |
+| **A6. UI Transparency** | Display current streak (weeks), longest streak, days left in current week, tooltip explaining rules, and prompt for unverified bookings. | UI showed only a flame counter (`SnapchatStreakBadge.tsx`) and static card without "days left this week" countdown or actionable "Mark visit attended" prompt. | Missing UI properties in `UserStreakData` and lack of attendance prompt component. | Add `daysLeftThisWeek`, `longestWeeklyStreak`, tooltip, and "Mark as attended" CTA button on recent reservations. |
+
+---
+
+## 3. PART B: LIVE LOCATION AUDIT TABLE
+
+| Check | Expected | Actual | Cause | Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| **B1. Real Movement Trajectory** | Moving to a new neighborhood or city updates coordinates and triggers fresh discovery. | In `LocationContext.tsx:230-239`, when `distanceM > 1000m`, the watcher **returned early without updating `coords`**, setting only a toast. If the user moved 2 km, their coordinates were completely stuck! | Intentional prompt intended for travel mode blocked coordinate propagation to `coords` state. | Update `coords` and `label` when moving, while providing a clear non-blocking notification of neighborhood change. |
+| **B2. Truthful Location Source Display** | UI explicitly indicates active source: "Live location", "Approximate area", "Set manually", or "Default area". Default location must never be disguised. | Location chip in `HeaderSearchBar.tsx:88` showed only city label (e.g. `Bengaluru, India`) with a generic pin icon, without distinguishing whether it was GPS, approximate, manual, or default. | `LocationContextType` lacked an explicit `source` enum field (`'gps' | 'approximate' | 'manual' | 'default' | 'simulator'`). | Add explicit `source` property and render distinct, translatable status badges ("Live location", "Approximate area", "Set manually", "Default area"). |
+| **B3. Dev Motion Simulator Isolation** | Simulator must be impossible to enable in production builds and clearly labeled when running in development. | `DiscoveryPage.tsx:950-962` rendered the Dev Motion Simulation dropdown directly in the public UI for all users! | Missing `import.meta.env.DEV` guard around the simulator dropdown. | Restrict motion simulator to development mode (`import.meta.env.DEV`) and admin status panel. Clearly label with an amber pulsing indicator when active. |
+| **B4. Admin / Dev Location Status Panel** | Dedicated panel displaying permission state, source, rounded coords, accuracy, watching state, last request params, and last error. | No centralized inspection panel existed; developers and admins had to inspect console logs. | Feature was not implemented. | Create `LocationStatusPanel` visible to admins and in development mode showing all live location diagnostics. |
+| **B5. Error States & Permission Changes** | Clear translated error messages with recovery actions (denied: browser permission guide; timeout: retry button; unavailable: manual picker). React to `navigator.permissions` change events. | On permission denial or timeout, `LocationContext.tsx:304-323` silently fell back to hardcoded Bengaluru coordinates from `/api/location/approximate`. | No permission change listener and silent fallback masked permission issues. | Add `navigator.permissions.onchange` listener, implement retry button on timeout, and provide step-by-step browser re-enable instructions for denied permissions. |
+
+---
+
+## 4. PART C: FIXED RESTAURANTS AUDIT TABLE
+
+| Check | Expected | Actual | Cause | Fix |
+| :--- | :--- | :--- | :--- | :--- |
+| **C1. Multi-Area Spatial Diversity** | Calling `/api/restaurants/live` for Yelahanka, Indiranagar, Whitefield, and Mumbai returns distinct, distance-sorted places. | Calling `getLiveRestaurants` returned: Indiranagar: 27 places; Yelahanka: **0 places**; Whitefield: **0 places**; Mumbai: **0 places**! | In `liveDiscoveryService.ts:652-656`, density adaptation only multiplied base radius (1.0km) by 1.8 **once** (to 1.8km). If no restaurants were found within 1.8km, it gave up and returned an empty list! Nearest catalog places were 3.4km (Yelahanka), 5.8km (Whitefield), and 4.4km (Mumbai). | Implement iterative density widening up to a hard ceiling (e.g. 15km). When widened to find places, honestly inform the user: *"No places within X km. Showing closest dining options."* |
+| **C2. Invalid & Zero Coordinates** | Restaurants with missing or `(0, 0)` coordinates excluded from spatial discovery. | 497 restaurants in database have `latitude: 0, longitude: 0`. If a user is near null island or distance checks don't strictly exclude (0,0), these can contaminate results. | `placesService.ts:700` filtered `(0,0)`, but `liveDiscoveryService.ts` did not filter out (0,0) before computing distances. | Strictly filter `latitude === 0 && longitude === 0` in `liveDiscoveryService.ts` before distance computation. |
+| **C3. Distance Sorting & Stale Caches** | Results strictly sorted by proximity when `sortBy === 'distance'`. Local distance updates in `useLiveNearby` must re-sort. | In `useLiveNearby.ts:282-295`, when distance was updated locally under threshold, `setRestaurants` recomputed `distanceKm` but **did not re-sort the array**, causing restaurants to appear out of order! | In-place property update without sorting comparator. | Re-apply `sortBy` comparator whenever local coordinates or distances update in `useLiveNearby`. |
+| **C4. Truthful Provider Provenance** | When live Google Places is unconfigured, display: *"Showing places from our local collection"* and explain in admin panel. | System returned `providerName: 'SmartDine Catalog'` but UI did not display a clear note explaining why catalog data was being shown. | Lack of user-facing provenance banner in `DiscoveryPage.tsx`. | Add plain-language provenance badge and hint for admins. |

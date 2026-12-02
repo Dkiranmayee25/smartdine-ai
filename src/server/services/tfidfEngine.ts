@@ -44,11 +44,21 @@ export class TFIDFEngine {
    * Builds dense document representations from restaurant catalog.
    */
   public indexRestaurants(restaurants: Restaurant[]): void {
-    const signature = restaurants.map((r) => `${r.id}:${r.rating}:${r.reviewCount}`).join('|');
-    if (this.isIndexed && this.lastIndexedSignature === signature) {
-      return;
+    if (!restaurants || restaurants.length === 0) return;
+
+    // Fast-path: if all candidates are already indexed in our documents store, skip re-indexing entirely
+    if (this.isIndexed && this.totalDocs > 0) {
+      let allFound = true;
+      for (let i = 0; i < restaurants.length; i++) {
+        if (!this.documents.has(restaurants[i].id)) {
+          allFound = false;
+          break;
+        }
+      }
+      if (allFound) {
+        return;
+      }
     }
-    this.lastIndexedSignature = signature;
     this.documents.clear();
     this.docFrequencies.clear();
     this.totalDocs = restaurants.length;

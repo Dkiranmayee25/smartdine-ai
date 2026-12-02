@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Romantic theme: heart identity
+   Import once, near the top of src/index.css:
+     @import "./components/romantic/romantic.css";
+   Everything here is scoped to [data-theme="romantic"], so the other themes
+   are untouched. If your Romantic palette already defines some of these
+   tokens, keep yours and delete the duplicates below.
+   ========================================================================== */
+
+[data-theme="romantic"] {
+  --heart-primary: #e11d48;            /* deep rose */
+  --heart-soft: #fb7185;               /* blush rose */
+  --heart-glow: rgb(244 63 94 / 0.45);
+  --heart-gold: #f3dfb5;               /* champagne sparkle */
+  --love-gradient: linear-gradient(135deg, #f43f5e 0%, #be123c 55%, #881337 100%);
+  --glass-bg: rgb(255 241 242 / 0.07);
+  --glass-border: rgb(253 164 175 / 0.25);
+  --shadow-love: 0 8px 30px -8px rgb(244 63 94 / 0.45);
+}
+
+/* Safety net: if any romantic element is left mounted after a theme switch, hide it. */
+html:not([data-theme="romantic"]) .romantic-ambience {
+  display: none;
+}
+
+/* --- Floating hearts ----------------------------------------------------- */
+
+.romantic-ambience {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;                 /* put page content in a wrapper with `relative z-10` */
+}
+
+.romantic-ambience__heart {
+  position: absolute;
+  left: var(--x);
+  bottom: -48px;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: romantic-float var(--dur) linear var(--delay) infinite;
+}
+
+.romantic-ambience__sway {
+  display: block;
+  animation: romantic-sway calc(var(--dur) / 4) ease-in-out var(--delay) infinite;
+}
+
+.romantic-ambience.is-paused .romantic-ambience__heart,
+.romantic-ambience.is-paused .romantic-ambience__sway {
+  animation-play-state: paused;   /* nothing animates while the tab is hidden */
+}
+
+@keyframes romantic-float {
+  0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+  10%  { opacity: calc(var(--heart-opacity) * var(--intensity, 1)); }
+  90%  { opacity: calc(var(--heart-opacity) * var(--intensity, 1)); }
+  100% { transform: translate3d(0, calc(-1 * (100vh + 96px)), 0); opacity: 0; }
+}
+
+@keyframes romantic-sway {
+  0%, 100% { transform: translateX(calc(var(--sway) * -1)) rotate(calc(var(--rot) * -1)); }
+  50%      { transform: translateX(var(--sway)) rotate(var(--rot)); }
+}
+
+/* --- Reusable effects ---------------------------------------------------- */
+
+/* Heart Rating alignment */
+.romantic-heart-rating {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.romantic-heart-rating__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.romantic-heart-rating__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.romantic-heart-rating__fill svg {
+  max-width: none !important;
+  display: block;
+}
+
+/* Heartbeat for a hero heart: add class "romantic-heartbeat". */
+.romantic-heartbeat {
+  display: inline-block;
+  transform-origin: center;
+  animation: romantic-heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes romantic-heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%      { transform: scale(1.08); }
+  28%      { transform: scale(1); }
+  42%      { transform: scale(1.05); }
+  70%      { transform: scale(1); }
+}
+
+/* Pop when someone saves a favourite: toggle class "romantic-heart-pop" on click. */
+.romantic-heart-pop {
+  animation: romantic-heart-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes romantic-heart-pop {
+  0%   { transform: scale(0.6); }
+  55%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Section divider: a thin line with a small heart in the middle.
+   Usage: <div class="romantic-divider" role="separator"><svg ...heart.../></div> */
+.romantic-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--heart-soft);
+}
+.romantic-divider::before,
+.romantic-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+}
+
+/* Glass card surface used behind restaurant cards in this theme. */
+[data-theme="romantic"] .romantic-glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-love);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* --- Calmer version -------------------------------------------------------
+   Applies to the OS "reduce motion" setting and to the app's own
+   "Reduce effects" switch (set <html data-reduce-effects="true">).
+   Hearts stay on screen as still, faint decoration; nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .romantic-ambience__heart {
+    animation: none;
+    bottom: var(--y);
+    opacity: calc(var(--heart-opacity) * var(--intensity, 1));
+  }
+  .romantic-ambience__sway,
+  .romantic-heartbeat,
+  .romantic-heart-pop {
+    animation: none;
+  }
+}
+
+html[data-reduce-effects="true"] .romantic-ambience__heart {
+  animation: none;
+  bottom: var(--y);
+  opacity: calc(var(--heart-opacity) * var(--intensity, 1));
+}
+html[data-reduce-effects="true"] .romantic-ambience__sway,
+html[data-reduce-effects="true"] .romantic-heartbeat,
+html[data-reduce-effects="true"] .romantic-heart-pop {
+  animation: none;
+}

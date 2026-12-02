@@ -106,11 +106,11 @@ export const ShareRestaurantModal: React.FC<ShareRestaurantModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
       <div
-        className="relative w-full max-w-lg bg-stone-900 border border-stone-800 rounded-3xl p-6 shadow-2xl space-y-5"
+        className="relative w-full max-w-lg bg-[var(--surface)] border border-[var(--border)] rounded-3xl p-6 shadow-2xl space-y-5"
         role="dialog"
         aria-labelledby="share-modal-title"
       >
-        <div className="flex items-center justify-between pb-3 border-b border-stone-800">
+        <div className="flex items-center justify-between pb-3 border-b border-[var(--border)]">
           <div className="flex items-center space-x-2">
             <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400">
               <Share2 className="w-5 h-5" />
@@ -119,28 +119,28 @@ export const ShareRestaurantModal: React.FC<ShareRestaurantModalProps> = ({
               <h2 id="share-modal-title" className="font-serif font-bold text-lg text-white">
                 Share Recommendation
               </h2>
-              <p className="text-xs text-stone-400">Generate a verified deep-link for this dining spot</p>
+              <p className="text-xs text-[var(--fg-subtle)]">Generate a verified deep-link for this dining spot</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 rounded-xl bg-stone-850 hover:bg-stone-800 text-stone-400 hover:text-white transition-colors"
+            className="p-2 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] text-[var(--fg-subtle)] hover:text-white transition-colors"
             aria-label="Close share dialog"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-4 rounded-2xl bg-stone-950 border border-stone-800/80 flex items-start gap-3.5">
+        <div className="p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border)]/80 flex items-start gap-3.5">
           {restaurant.photos && restaurant.photos[0] ? (
             <img
               src={restaurant.photos[0]}
               alt={restaurant.name}
-              className="w-20 h-20 rounded-xl object-cover shrink-0 border border-stone-800"
+              className="w-20 h-20 rounded-xl object-cover shrink-0 border border-[var(--border)]"
             />
           ) : (
-            <div className="w-20 h-20 rounded-xl bg-stone-850 flex items-center justify-center shrink-0 border border-stone-800">
-              <UtensilsCrossed className="w-6 h-6 text-stone-500" />
+            <div className="w-20 h-20 rounded-xl bg-stone-850 flex items-center justify-center shrink-0 border border-[var(--border)]">
+              <UtensilsCrossed className="w-6 h-6 text-[var(--fg-subtle)]" />
             </div>
           )}
           <div className="flex-1 min-w-0 space-y-1">
@@ -151,10 +151,10 @@ export const ShareRestaurantModal: React.FC<ShareRestaurantModalProps> = ({
                 <span>{restaurant.rating.toFixed(1)}</span>
               </div>
             </div>
-            <p className="text-[11px] text-stone-400 truncate">
+            <p className="text-[11px] text-[var(--fg-subtle)] truncate">
               {restaurant.cuisines.join(' • ')} • {restaurant.priceRange}
             </p>
-            <div className="flex items-center text-[11px] text-stone-400 truncate">
+            <div className="flex items-center text-[11px] text-[var(--fg-subtle)] truncate">
               <MapPin className="w-3 h-3 text-amber-500 shrink-0 mr-1" />
               <span className="truncate">{restaurant.neighborhood}, {restaurant.city}</span>
             </div>
@@ -166,15 +166,15 @@ export const ShareRestaurantModal: React.FC<ShareRestaurantModalProps> = ({
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-semibold text-stone-300 block">
+          <label className="text-xs font-semibold text-[var(--fg-muted)] block">
             Direct Deep-Link URL:
           </label>
-          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-stone-950 border border-stone-800 focus-within:border-amber-500/60">
+          <div className="flex items-center gap-2 p-1.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border)] focus-within:border-amber-500/60">
             <input
               type="text"
               readOnly
               value={deepLinkUrl}
-              className="flex-1 bg-transparent px-2.5 py-1 text-xs text-stone-300 font-mono select-all focus:outline-none truncate"
+              className="flex-1 bg-transparent px-2.5 py-1 text-xs text-[var(--fg-muted)] font-mono select-all focus:outline-none truncate"
             />
             <button
               onClick={handleCopyLink}

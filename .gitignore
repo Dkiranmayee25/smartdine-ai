@@ -1,8 +1,23 @@
+
+# Dependencies and build output
 node_modules/
 build/
 dist/
 coverage/
-.DS_Store
-*.log
+
+# Environment files
 .env*
 !.env.example
+
+# Local database and backups
+data/smartdine_db*.json
+
+# User uploads
+data/uploads/
+
+# Downloaded project archives
+public/assets/aistudio/*.zip
+
+# Logs and OS files
+*.log
+.DS_Store

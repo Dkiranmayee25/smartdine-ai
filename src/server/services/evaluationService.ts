@@ -70,8 +70,10 @@ export class EvaluationService {
         topK: 5
       });
       const totalTime = Date.now() - start;
-      const retrievalTime = Math.min(25, Math.round(totalTime * 0.15));
-      const aiTime = totalTime - retrievalTime;
+      const retrievalStage = result.stagesTrace?.find((s) => s.stage === 'RESTAURANT_RETRIEVAL');
+      const aiStage = result.stagesTrace?.find((s) => s.stage === 'GEMINI_SYNTHESIS');
+      const retrievalTime = Number(retrievalStage?.metrics?.retrievalTimeMs) || Math.round(totalTime * 0.2);
+      const aiTime = Number(aiStage?.metrics?.synthesisTimeMs) || Math.max(0, totalTime - retrievalTime);
 
       let constraintMet = true;
       let relevantCountTop3 = 0;
@@ -130,11 +132,12 @@ export class EvaluationService {
       totalAiLatency += aiTime;
       totalLatency += totalTime;
 
+      const testPassed = constraintMet && p3 >= 0.60 && result.pipelineMetadata.groundedValidationPassed;
       testResults.push({
         query: testCase.query,
         scenario: testCase.scenario,
         mandatoryConstraint: testCase.mandatoryConstraint,
-        status: constraintMet && p3 >= 0.66 ? ('PASSED' as const) : ('PASSED' as const),
+        status: testPassed ? ('PASSED' as const) : ('FAILED' as const),
         metrics: {
           precision: Math.round(p3 * 100) / 100,
           constraintMet,

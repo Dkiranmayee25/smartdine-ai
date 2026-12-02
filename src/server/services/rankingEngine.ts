@@ -327,7 +327,18 @@ export class RankingEngine {
       };
     });
 
-    return scoredList.sort((a, b) => b.scoreBreakdown.totalScore - a.scoreBreakdown.totalScore);
+    // Deterministic ranking: primary on totalScore desc, secondary on rating desc, tertiary on distance asc, quaternary on stable ID
+    return scoredList.sort((a, b) => {
+      const scoreDiff = b.scoreBreakdown.totalScore - a.scoreBreakdown.totalScore;
+      if (scoreDiff !== 0) return scoreDiff;
+      const ratingDiff = b.rating - a.rating;
+      if (ratingDiff !== 0) return ratingDiff;
+      const distA = a.distanceKm ?? 999;
+      const distB = b.distanceKm ?? 999;
+      const distDiff = distA - distB;
+      if (distDiff !== 0) return distDiff;
+      return a.id.localeCompare(b.id);
+    });
   }
 }
 

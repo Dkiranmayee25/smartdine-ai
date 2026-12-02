@@ -225,28 +225,28 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-table-title"
-      className="fixed inset-0 z-50 overflow-y-auto bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--bg-elevated)]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
     >
-      <div className="relative w-full max-w-xl rounded-3xl bg-stone-900 border border-stone-800 shadow-2xl p-6 sm:p-7 text-stone-100 my-8">
+      <div className="relative w-full max-w-xl rounded-3xl bg-[var(--surface)] border border-[var(--border)] shadow-2xl p-6 sm:p-7 text-fg my-8">
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-stone-800 pb-4 mb-5">
+        <div className="flex items-start justify-between border-b border-[var(--border)] pb-4 mb-5">
           <div>
             <div className="flex items-center space-x-2 text-xs text-amber-500 font-semibold mb-1">
               <UtensilsCrossed className="w-3.5 h-3.5" />
               <span>Instant Table Reservation</span>
               <span aria-hidden="true">·</span>
-              <span className="text-stone-400">Guaranteed Seating</span>
+              <span className="text-[var(--fg-subtle)]">Guaranteed Seating</span>
             </div>
-            <h2 id="book-table-title" className="font-serif text-2xl font-bold text-white">
+            <h2 id="book-table-title" className="font-serif text-2xl font-bold text-fg">
               Book a Table at {restaurant.name}
             </h2>
-            <p className="text-xs text-stone-400 mt-0.5">
+            <p className="text-xs text-[var(--fg-subtle)] mt-0.5">
               {restaurant.neighborhood}, {restaurant.city} · {restaurant.priceRange} (Avg {restaurant.currency}{restaurant.approxCostForTwo} for two)
             </p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-xl text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 rounded-xl text-[var(--fg-subtle)] hover:text-fg hover:bg-[var(--surface-hover)] transition-colors"
             aria-label="Close booking modal"
           >
             <X className="w-5 h-5" />
@@ -273,7 +273,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
               </button>
             </div>
             <p className="text-xs text-rose-100 leading-relaxed">{errorMessage}</p>
-            <div className="pt-2 border-t border-rose-900/60 flex items-center justify-between text-[11px] text-stone-300">
+            <div className="pt-2 border-t border-rose-900/60 flex items-center justify-between text-[11px] text-[var(--fg-muted)]">
               <span>Direct venue phone: <strong className="text-amber-400 font-mono">{restaurant.phone}</strong></span>
               <button
                 type="button"
@@ -296,11 +296,11 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                 <Lock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-semibold text-white text-sm">
+                <h3 className="font-semibold text-fg text-sm">
                   Sign In Required to Book a Table
                 </h3>
-                <p className="text-xs text-stone-300 leading-relaxed">
-                  Table reservations at <strong className="text-white">{restaurant.name}</strong> require an authenticated SmartDine account to secure your table hold, deliver SMS/email booking confirmations, and protect against duplicate bookings.
+                <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
+                  Table reservations at <strong className="text-fg">{restaurant.name}</strong> require an authenticated SmartDine account to secure your table hold, deliver SMS/email booking confirmations, and protect against duplicate bookings.
                 </p>
               </div>
             </div>
@@ -315,43 +315,43 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
               </div>
             )}
 
-            <div className="p-5 rounded-2xl bg-stone-850 border border-stone-800 space-y-4">
-              <div className="flex items-center justify-between border-b border-stone-800 pb-2.5">
-                <span className="text-xs font-semibold text-stone-200 uppercase tracking-wider">
+            <div className="p-5 rounded-2xl bg-stone-850 border border-[var(--border)] space-y-4">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+                <span className="text-xs font-semibold text-fg uppercase tracking-wider">
                   Account Sign In
                 </span>
-                <span className="text-[11px] text-stone-400">
+                <span className="text-[11px] text-[var(--fg-subtle)]">
                   Quick sign-in to unlock booking form
                 </span>
               </div>
 
               <form onSubmit={handleInlineLogin} className="space-y-3.5">
                 <div>
-                  <label className="block text-[11px] text-stone-400 mb-1">Email Address</label>
+                  <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Email Address</label>
                   <div className="relative">
-                    <Mail className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                    <Mail className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                     <input
                       type="email"
                       required
                       value={authEmail}
                       onChange={(e) => setAuthEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full bg-stone-900 border border-stone-750 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full bg-[var(--surface)] border border-stone-750 rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] text-stone-400 mb-1">Password</label>
+                  <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Password</label>
                   <div className="relative">
-                    <Lock className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                    <Lock className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                     <input
                       type="password"
                       required
                       value={authPassword}
                       onChange={(e) => setAuthPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full bg-stone-900 border border-stone-750 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                      className="w-full bg-[var(--surface)] border border-stone-750 rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                     />
                   </div>
                 </div>
@@ -381,31 +381,16 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                 </div>
               </form>
             </div>
-
-            <div className="border-t border-stone-800 pt-4 space-y-2 text-center">
-              <span className="text-[11px] text-stone-400 block">
-                Testing reservation flow in AI Studio?
-              </span>
-              <button
-                type="button"
-                onClick={handleInlineDemoLogin}
-                disabled={authLoading}
-                className="w-full py-2.5 px-4 rounded-xl bg-stone-800 hover:bg-stone-750 text-stone-200 font-semibold text-xs border border-stone-700 transition-colors flex items-center justify-center space-x-2 disabled:opacity-50"
-              >
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>One-Click Scholar Demo Sign-In (Instant Test)</span>
-              </button>
-            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Authenticated User Banner */}
             <div className="p-3 rounded-2xl bg-stone-850/90 border border-emerald-500/30 flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-xs text-stone-300">
+              <div className="flex items-center space-x-2 text-xs text-[var(--fg-muted)]">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>
-                  Booking as <strong className="text-white">{user.name}</strong>{' '}
-                  <span className="text-stone-400">({user.email})</span>
+                  Booking as <strong className="text-fg">{user.name}</strong>{' '}
+                  <span className="text-[var(--fg-subtle)]">({user.email})</span>
                 </span>
               </div>
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/50 shrink-0">
@@ -416,7 +401,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
             {/* Party Size Stepper & Dropdown Selector */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-stone-300 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-[var(--fg-muted)] uppercase tracking-wider">
                   Party Size (Number of Diners)
                 </label>
                 <span className="text-[11px] text-amber-400 font-medium bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
@@ -436,23 +421,23 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
                 {/* Interactive Stepper Component */}
-                <div className="flex items-center justify-between p-2 rounded-2xl bg-stone-850 border border-stone-800 shadow-inner">
+                <div className="flex items-center justify-between p-2 rounded-2xl bg-stone-850 border border-[var(--border)] shadow-inner">
                   <button
                     type="button"
                     onClick={() => handlePartySizeChange(partySize - 1)}
                     disabled={partySize <= 1}
-                    className="w-10 h-10 rounded-xl bg-stone-800 hover:bg-stone-750 disabled:opacity-30 disabled:cursor-not-allowed text-stone-200 hover:text-white flex items-center justify-center font-bold transition-all active:scale-95"
+                    className="w-10 h-10 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-750 disabled:opacity-30 disabled:cursor-not-allowed text-fg hover:text-fg flex items-center justify-center font-bold transition-all active:scale-95"
                     aria-label="Decrease party size"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
 
                   <div className="flex flex-col items-center">
-                    <div className="flex items-center space-x-1.5 text-white font-bold text-base">
+                    <div className="flex items-center space-x-1.5 text-fg font-bold text-base">
                       <Users className="w-4 h-4 text-amber-400" />
                       <span className="font-mono text-lg">{partySize}</span>
                     </div>
-                    <span className="text-[10px] text-stone-400">
+                    <span className="text-[10px] text-[var(--fg-subtle)]">
                       {partySize === 1 ? 'Solo Guest' : `${partySize} Guests`}
                     </span>
                   </div>
@@ -461,7 +446,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                     type="button"
                     onClick={() => handlePartySizeChange(partySize + 1)}
                     disabled={partySize >= 10}
-                    className="w-10 h-10 rounded-xl bg-stone-800 hover:bg-stone-750 disabled:opacity-30 disabled:cursor-not-allowed text-stone-200 hover:text-white flex items-center justify-center font-bold transition-all active:scale-95"
+                    className="w-10 h-10 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-750 disabled:opacity-30 disabled:cursor-not-allowed text-fg hover:text-fg flex items-center justify-center font-bold transition-all active:scale-95"
                     aria-label="Increase party size"
                   >
                     <Plus className="w-4 h-4" />
@@ -473,10 +458,10 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                   <select
                     value={partySize}
                     onChange={(e) => handlePartySizeChange(Number(e.target.value))}
-                    className="w-full bg-stone-850 border border-stone-800 rounded-2xl px-3.5 py-3 text-xs text-stone-200 focus:outline-none focus:border-amber-500 transition-colors cursor-pointer"
+                    className="w-full bg-stone-850 border border-[var(--border)] rounded-2xl px-3.5 py-3 text-xs text-fg focus:outline-none focus:border-amber-500 transition-colors cursor-pointer"
                   >
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((num) => (
-                      <option key={num} value={num} className="bg-stone-900 text-stone-100">
+                      <option key={num} value={num} className="bg-[var(--surface)] text-fg">
                         {num} {num === 1 ? 'Guest (Individual)' : `${num} Guests`} {num === 2 ? '· Pair / Date' : num === 4 ? '· Family Table' : num === 10 ? '· Maximum Online' : ''}
                       </option>
                     ))}
@@ -494,7 +479,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                     className={`py-1 px-2.5 rounded-lg text-[11px] font-medium border transition-all ${
                       partySize === size
                         ? 'bg-amber-500 text-stone-950 border-amber-400 font-bold shadow-sm'
-                        : 'bg-stone-850 border-stone-800 text-stone-400 hover:text-stone-200 hover:border-stone-700'
+                        : 'bg-stone-850 border-[var(--border)] text-[var(--fg-subtle)] hover:text-fg hover:border-[var(--border)]'
                     }`}
                   >
                     {size} {size === 1 ? 'Guest' : 'Guests'}
@@ -505,7 +490,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
 
             {/* Calendar Component for Date Selection */}
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-stone-300 uppercase tracking-wider">
+              <label className="block text-xs font-semibold text-[var(--fg-muted)] uppercase tracking-wider">
                 Select Reservation Date (Interactive Calendar)
               </label>
               <CalendarPicker
@@ -521,7 +506,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
             {/* Time Slot Selection */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-stone-300 uppercase tracking-wider">
+                <label className="block text-xs font-semibold text-[var(--fg-muted)] uppercase tracking-wider">
                   Select Dining Time Slot
                 </label>
                 <div className="flex items-center space-x-1.5 text-xs text-amber-400 font-semibold bg-amber-500/10 px-2.5 py-1 rounded-xl border border-amber-500/25">
@@ -532,7 +517,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
 
               <div className="space-y-3">
                 <div>
-                  <span className="text-[11px] font-medium text-stone-400 block mb-1.5">
+                  <span className="text-[11px] font-medium text-[var(--fg-subtle)] block mb-1.5">
                     Dinner Slots (Popular Evening Dining)
                   </span>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
@@ -544,7 +529,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                         className={`py-2 px-2.5 rounded-xl text-xs font-medium border text-center transition-all ${
                           timeSlot === slot
                             ? 'bg-amber-500 text-stone-950 border-amber-400 font-bold shadow-md shadow-amber-500/25 scale-[1.02]'
-                            : 'bg-stone-850 border-stone-800 text-stone-300 hover:border-stone-700 hover:text-white'
+                            : 'bg-stone-850 border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--border)] hover:text-white'
                         }`}
                       >
                         {formatTimeSlotDisplay(slot)}
@@ -554,7 +539,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-medium text-stone-400 block mb-1.5">
+                  <span className="text-[11px] font-medium text-[var(--fg-subtle)] block mb-1.5">
                     Lunch Slots (Afternoon Dining)
                   </span>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -566,7 +551,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                         className={`py-2 px-2.5 rounded-xl text-xs font-medium border text-center transition-all ${
                           timeSlot === slot
                             ? 'bg-amber-500 text-stone-950 border-amber-400 font-bold shadow-md shadow-amber-500/25 scale-[1.02]'
-                            : 'bg-stone-850 border-stone-800 text-stone-300 hover:border-stone-700 hover:text-white'
+                            : 'bg-stone-850 border-[var(--border)] text-[var(--fg-muted)] hover:border-[var(--border)] hover:text-white'
                         }`}
                       >
                         {formatTimeSlotDisplay(slot)}
@@ -579,7 +564,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
 
           {/* Seating Preference */}
           <div>
-            <label className="block text-xs font-semibold text-stone-300 uppercase tracking-wider mb-2">
+            <label className="block text-xs font-semibold text-[var(--fg-muted)] uppercase tracking-wider mb-2">
               Seating Preference
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -598,7 +583,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                   className={`py-2 px-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
                     seatingPreference === opt.id
                       ? 'bg-amber-500/20 border-amber-500 text-amber-300'
-                      : 'bg-stone-850 border-stone-800 text-stone-300 hover:text-white'
+                      : 'bg-stone-850 border-[var(--border)] text-[var(--fg-muted)] hover:text-white'
                   }`}
                 >
                   {opt.label}
@@ -608,83 +593,83 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
           </div>
 
           {/* Guest Contact Information */}
-          <div className="space-y-3 pt-2 border-t border-stone-800">
-            <span className="text-xs font-semibold text-stone-300 uppercase tracking-wider block">
+          <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+            <span className="text-xs font-semibold text-[var(--fg-muted)] uppercase tracking-wider block">
               Guest Contact Details
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] text-stone-400 mb-1">Primary Guest Name *</label>
+                <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Primary Guest Name *</label>
                 <div className="relative">
-                  <UserIcon className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                  <UserIcon className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                   <input
                     type="text"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="e.g. Kiran Mayee"
-                    className="w-full bg-stone-850 border border-stone-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full bg-stone-850 border border-[var(--border)] rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] text-stone-400 mb-1">Phone Number (for SMS confirmation)</label>
+                <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Phone Number (for SMS confirmation)</label>
                 <div className="relative">
-                  <Phone className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                  <Phone className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                   <input
                     type="tel"
                     value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
                     placeholder="+91 98765 43210"
-                    className="w-full bg-stone-850 border border-stone-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-full bg-stone-850 border border-[var(--border)] rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-stone-400 mb-1">Email Address</label>
+              <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Email Address</label>
               <div className="relative">
-                <Mail className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                <Mail className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                 <input
                   type="email"
                   value={guestEmail}
                   onChange={(e) => setGuestEmail(e.target.value)}
                   placeholder="your.email@example.com"
-                  className="w-full bg-stone-850 border border-stone-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-stone-850 border border-[var(--border)] rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] text-stone-400 mb-1">Special Requests or Dietary Accommodations</label>
+              <label className="block text-[11px] text-[var(--fg-subtle)] mb-1">Special Requests or Dietary Accommodations</label>
               <div className="relative">
-                <MessageSquare className="w-3.5 h-3.5 text-stone-500 absolute left-3 top-2.5" />
+                <MessageSquare className="w-3.5 h-3.5 text-[var(--fg-subtle)] absolute left-3 top-2.5" />
                 <input
                   type="text"
                   value={specialRequests}
                   onChange={(e) => setSpecialRequests(e.target.value)}
                   placeholder="e.g. Birthday celebration, anniversary, high-chair needed, pure-veg prep"
-                  className="w-full bg-stone-850 border border-stone-800 rounded-xl pl-9 pr-3 py-2 text-xs text-stone-200 placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
+                  className="w-full bg-stone-850 border border-[var(--border)] rounded-xl pl-9 pr-3 py-2 text-xs text-fg placeholder-stone-600 focus:outline-none focus:border-amber-500 transition-colors"
                 />
               </div>
             </div>
           </div>
 
           {/* Submission and Policies */}
-          <div className="pt-2 border-t border-stone-800 space-y-3">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-stone-400">
+          <div className="pt-2 border-t border-[var(--border)] space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-[var(--fg-subtle)]">
               <div className="flex items-center space-x-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>Free instant confirmation · Tables held for 15 mins · No cancellation fee</span>
               </div>
-              <label className="flex items-center space-x-1.5 cursor-pointer text-stone-500 hover:text-stone-400">
+              <label className="flex items-center space-x-1.5 cursor-pointer text-[var(--fg-subtle)] hover:text-[var(--fg-subtle)]">
                 <input
                   type="checkbox"
                   checked={simulateError}
                   onChange={(e) => setSimulateError(e.target.checked)}
-                  className="rounded border-stone-700 bg-stone-900 text-amber-500 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
+                  className="rounded border-[var(--border)] bg-[var(--surface)] text-amber-500 focus:ring-0 w-3.5 h-3.5 cursor-pointer"
                 />
                 <span className="text-[10px]">Test error alert scenario</span>
               </label>
@@ -695,7 +680,7 @@ export const BookTableModal: React.FC<BookTableModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-750 text-stone-300 hover:text-white text-xs font-semibold transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-750 text-[var(--fg-muted)] hover:text-white text-xs font-semibold transition-colors"
               >
                 Cancel
               </button>

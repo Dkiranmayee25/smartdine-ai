@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Star,
   MessageSquare,
@@ -27,6 +28,8 @@ import {
 } from '../types/index.js';
 import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.js';
+import { useTheme } from '../context/ThemeContext.js';
+import { HeartRating } from './romantic/index.js';
 
 interface ReviewsSectionProps {
   restaurant: Restaurant;
@@ -72,10 +75,10 @@ const EXPERIENCE_BADGES: Record<
   },
   limited_options: {
     label: 'Limited Dietary Options',
-    bg: 'bg-stone-900',
-    text: 'text-stone-300',
-    border: 'border-stone-700',
-    icon: <Info className="w-3.5 h-3.5 text-stone-400" />
+    bg: 'bg-[var(--surface)]',
+    text: 'text-[var(--fg-muted)]',
+    border: 'border-[var(--border)]',
+    icon: <Info className="w-3.5 h-3.5 text-[var(--fg-subtle)]" />
   },
   not_recommended: {
     label: 'Not Recommended for this Diet',
@@ -88,6 +91,7 @@ const EXPERIENCE_BADGES: Record<
 
 export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onReviewUpdated }) => {
   const { user, guestLogin } = useAuth();
+  const { resolvedTheme } = useTheme();
   const [summary, setSummary] = useState<RestaurantReviewSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -307,16 +311,16 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
   const allDietaryReports = summary?.dietarySafetyReports || [];
 
   return (
-    <div className="p-6 sm:p-8 rounded-3xl bg-stone-900 border border-stone-800 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-800 pb-6">
+    <div className="p-6 sm:p-8 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
         <div>
           <div className="flex items-center space-x-2">
-            <h3 className="font-serif font-bold text-xl text-white">Persistent Diner Reviews & Feedback</h3>
+            <h3 className="font-serif font-bold text-xl text-fg">Persistent Diner Reviews & Feedback</h3>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               Live RAG Re-ranking
             </span>
           </div>
-          <p className="text-xs text-stone-400 mt-1">
+          <p className="text-xs text-[var(--fg-subtle)] mt-1">
             Community ratings Bayesian-smoothed into recommendation scores with verified dietary safety reports
           </p>
         </div>
@@ -330,7 +334,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               setIsStandaloneReportModalOpen(true);
               setFormError(null);
             }}
-            className="px-3.5 py-2 rounded-xl bg-stone-850 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+            className="px-3.5 py-2 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] border border-[var(--border)] text-fg text-xs font-semibold flex items-center space-x-1.5 transition-colors"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>Report Dietary Safety</span>
@@ -352,13 +356,13 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               <span>Write a Review</span>
             </button>
           ) : !user ? (
-            <button
-              onClick={() => guestLogin()}
-              className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 text-xs font-semibold flex items-center space-x-1.5 transition-colors"
+            <Link
+              to="/login"
+              className="px-3.5 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer"
             >
               <LogIn className="w-3.5 h-3.5" />
-              <span>Scholar Demo Login</span>
-            </button>
+              <span>Sign In to Review</span>
+            </Link>
           ) : null}
         </div>
       </div>
@@ -376,33 +380,37 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div className="md:col-span-5 p-5 rounded-2xl bg-stone-850 border border-stone-800 flex flex-col justify-between">
+        <div className="md:col-span-5 p-5 rounded-2xl bg-stone-850 border border-[var(--border)] flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-baseline space-x-2">
-                <span className="font-serif font-black text-4xl text-white">
+                <span className="font-serif font-black text-4xl text-fg">
                   {summary?.averageRating?.toFixed(1) || restaurant.rating.toFixed(1)}
                 </span>
-                <span className="text-stone-400 text-sm font-medium">/ 5.0</span>
+                <span className="text-[var(--fg-subtle)] text-sm font-medium">/ 5.0</span>
               </div>
               <div className="flex items-center space-x-1 mt-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    className={`w-4 h-4 ${
-                      star <= Math.round(summary?.averageRating || restaurant.rating)
-                        ? 'text-amber-400 fill-amber-400'
-                        : 'text-stone-700'
-                    }`}
-                  />
-                ))}
+                {resolvedTheme === 'romantic' ? (
+                  <HeartRating value={summary?.averageRating || restaurant.rating} size={18} showValue={false} />
+                ) : (
+                  [1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className={`w-4 h-4 ${
+                        star <= Math.round(summary?.averageRating || restaurant.rating)
+                          ? 'text-amber-400 fill-amber-400'
+                          : 'text-stone-700'
+                      }`}
+                    />
+                  ))
+                )}
               </div>
-              <p className="text-[11px] text-stone-400 mt-1.5">
-                Based on <strong className="text-stone-200">{summary?.totalReviews || restaurant.reviewCount}</strong> total reviews
+              <p className="text-[11px] text-[var(--fg-subtle)] mt-1.5">
+                Based on <strong className="text-fg">{summary?.totalReviews || restaurant.reviewCount}</strong> total reviews
               </p>
             </div>
             <div className="text-right">
-              <span className="px-2.5 py-1 rounded-lg bg-stone-800 text-[10px] font-mono text-stone-300 border border-stone-700/60 block">
+              <span className="px-2.5 py-1 rounded-lg bg-[var(--surface-hover)] text-[10px] font-mono text-[var(--fg-muted)] border border-[var(--border)]/60 block">
                 Bayesian Prior: μ=4.0, m=3
               </span>
               <span className="text-[10px] text-emerald-400 mt-1 block">RAG Weight: ~22%</span>
@@ -421,11 +429,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   key={starKey}
                   onClick={() => setStarFilter(isActive ? null : starKey)}
                   className={`w-full flex items-center space-x-2 text-xs py-0.5 px-1.5 rounded-lg transition-colors ${
-                    isActive ? 'bg-amber-500/20 text-amber-300' : 'text-stone-400 hover:text-stone-200'
+                    isActive ? 'bg-amber-500/20 text-amber-300' : 'text-[var(--fg-subtle)] hover:text-fg'
                   }`}
                 >
                   <span className="w-5 text-right font-medium">{starKey} ★</span>
-                  <div className="flex-1 h-2 rounded-full bg-stone-800 overflow-hidden">
+                  <div className="flex-1 h-2 rounded-full bg-[var(--surface-hover)] overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${
                         isActive ? 'bg-amber-400' : 'bg-amber-500/70'
@@ -440,14 +448,14 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
           </div>
         </div>
 
-        <div className="md:col-span-7 p-5 rounded-2xl bg-stone-850 border border-stone-800 flex flex-col justify-between">
+        <div className="md:col-span-7 p-5 rounded-2xl bg-stone-850 border border-[var(--border)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-stone-300 flex items-center space-x-1.5">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--fg-muted)] flex items-center space-x-1.5">
                 <Utensils className="w-3.5 h-3.5 text-amber-400" />
                 <span>Multi-Dimensional Aspect Feedback</span>
               </h4>
-              <span className="text-[10px] text-stone-400">Diner-rated dimensions</span>
+              <span className="text-[10px] text-[var(--fg-subtle)]">Diner-rated dimensions</span>
             </div>
 
             <div className="grid grid-cols-2 gap-3">
@@ -473,26 +481,26 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   desc: 'Portion sizing vs price point'
                 }
               ].map((aspect, idx) => (
-                <div key={idx} className="p-3 rounded-xl bg-stone-900 border border-stone-800/80 space-y-1">
+                <div key={idx} className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]/80 space-y-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-stone-300">{aspect.label}</span>
+                    <span className="text-xs font-medium text-[var(--fg-muted)]">{aspect.label}</span>
                     <span className="text-xs font-bold text-amber-400 font-mono">
                       {aspect.score > 0 ? aspect.score.toFixed(1) : '4.5'}
                     </span>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-stone-800 overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-[var(--surface-hover)] overflow-hidden">
                     <div
                       className="h-full bg-amber-400 rounded-full"
                       style={{ width: `${Math.min(100, ((aspect.score || 4.5) / 5) * 100)}%` }}
                     />
                   </div>
-                  <p className="text-[10px] text-stone-400">{aspect.desc}</p>
+                  <p className="text-[10px] text-[var(--fg-subtle)]">{aspect.desc}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-3 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-400">
+          <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between text-[11px] text-[var(--fg-subtle)]">
             <span className="flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Verified Diner Reports: <strong>{allDietaryReports.length}</strong></span>
@@ -503,7 +511,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
       </div>
 
       {allDietaryReports.length > 0 && (
-        <div className="p-5 rounded-2xl bg-stone-850/80 border border-stone-800 space-y-3">
+        <div className="p-5 rounded-2xl bg-stone-850/80 border border-[var(--border)] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
               <ShieldAlert className="w-4 h-4 text-amber-400" />
@@ -511,7 +519,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 Community Allergen & Dietary Safety Reports ({allDietaryReports.length})
               </h4>
             </div>
-            <span className="text-[10px] text-stone-400 uppercase tracking-wider font-semibold">
+            <span className="text-[10px] text-[var(--fg-subtle)] uppercase tracking-wider font-semibold">
               Unverified User Reports for Safety Awareness
             </span>
           </div>
@@ -526,10 +534,10 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-stone-900 border border-stone-700 text-stone-200">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--surface)] border border-[var(--border)] text-fg">
                         {DIETARY_LABELS[report.dietaryRequirement] || report.dietaryRequirement}
                       </span>
-                      <span className="text-[10px] text-stone-400 font-mono">
+                      <span className="text-[10px] text-[var(--fg-subtle)] font-mono">
                         {new Date(report.reportedAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -540,15 +548,15 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                     </div>
 
                     {report.notes && (
-                      <p className="text-xs text-stone-300 leading-relaxed italic mt-1">
+                      <p className="text-xs text-[var(--fg-muted)] leading-relaxed italic mt-1">
                         &ldquo;{report.notes}&rdquo;
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-stone-800/60 flex items-center justify-between text-[10px] text-stone-400">
+                  <div className="pt-2 border-t border-[var(--border)]/60 flex items-center justify-between text-[10px] text-[var(--fg-subtle)]">
                     <span>By: {report.userName}</span>
-                    <span>Risk: <strong className="capitalize text-stone-300">{report.crossContaminationRisk || 'Low'}</strong></span>
+                    <span>Risk: <strong className="capitalize text-[var(--fg-muted)]">{report.crossContaminationRisk || 'Low'}</strong></span>
                   </div>
                 </div>
               );
@@ -580,7 +588,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
             <div className="flex items-center space-x-2">
               <button
                 onClick={handleStartEdit}
-                className="px-2.5 py-1 rounded-lg bg-stone-855 hover:bg-stone-800 border border-stone-700 text-stone-200 text-xs font-medium flex items-center space-x-1 transition-colors"
+                className="px-2.5 py-1 rounded-lg bg-stone-855 hover:bg-[var(--surface-hover)] border border-[var(--border)] text-fg text-xs font-medium flex items-center space-x-1 transition-colors"
               >
                 <Edit3 className="w-3 h-3 text-amber-400" />
                 <span>Edit</span>
@@ -600,32 +608,32 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
             </div>
           </div>
 
-          <p className="text-sm text-stone-200 leading-relaxed">{userReview.comment}</p>
+          <p className="text-sm text-fg leading-relaxed">{userReview.comment}</p>
 
           {userReview.aspects && (
             <div className="flex flex-wrap gap-2 pt-1">
               {userReview.aspects.foodQuality && (
-                <span className="px-2 py-0.5 rounded-lg bg-stone-900 border border-stone-800 text-[10px] text-stone-300">
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[10px] text-[var(--fg-muted)]">
                   Food: <strong>{userReview.aspects.foodQuality} ★</strong>
                 </span>
               )}
               {userReview.aspects.service && (
-                <span className="px-2 py-0.5 rounded-lg bg-stone-900 border border-stone-800 text-[10px] text-stone-300">
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[10px] text-[var(--fg-muted)]">
                   Service: <strong>{userReview.aspects.service} ★</strong>
                 </span>
               )}
               {userReview.aspects.ambience && (
-                <span className="px-2 py-0.5 rounded-lg bg-stone-900 border border-stone-800 text-[10px] text-stone-300">
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[10px] text-[var(--fg-muted)]">
                   Ambience: <strong>{userReview.aspects.ambience} ★</strong>
                 </span>
               )}
               {userReview.aspects.valueForMoney && (
-                <span className="px-2 py-0.5 rounded-lg bg-stone-900 border border-stone-800 text-[10px] text-stone-300">
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[10px] text-[var(--fg-muted)]">
                   Value: <strong>{userReview.aspects.valueForMoney} ★</strong>
                 </span>
               )}
               {userReview.aspects.dietarySuitability && (
-                <span className="px-2 py-0.5 rounded-lg bg-stone-900 border border-stone-800 text-[10px] text-emerald-400">
+                <span className="px-2 py-0.5 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-[10px] text-emerald-400">
                   Dietary: <strong className="capitalize">{userReview.aspects.dietarySuitability}</strong>
                 </span>
               )}
@@ -633,23 +641,23 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
           )}
 
           {userReview.dietarySafetyReport && (
-            <div className="p-3 rounded-xl bg-stone-900 border border-stone-800 text-xs text-stone-300 flex items-start space-x-2">
+            <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-xs text-[var(--fg-muted)] flex items-start space-x-2">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
               <div>
                 <span className="font-bold text-emerald-300">
                   Attached {DIETARY_LABELS[userReview.dietarySafetyReport.dietaryRequirement]}:
                 </span>{' '}
-                <span className="text-stone-300">
+                <span className="text-[var(--fg-muted)]">
                   {EXPERIENCE_BADGES[userReview.dietarySafetyReport.experience]?.label}
                 </span>
                 {userReview.dietarySafetyReport.notes && (
-                  <p className="text-[11px] text-stone-400 mt-0.5">Note: {userReview.dietarySafetyReport.notes}</p>
+                  <p className="text-[11px] text-[var(--fg-subtle)] mt-0.5">Note: {userReview.dietarySafetyReport.notes}</p>
                 )}
               </div>
             </div>
           )}
 
-          <div className="text-[10px] text-stone-400">
+          <div className="text-[10px] text-[var(--fg-subtle)]">
             Published on {new Date(userReview.date).toLocaleDateString()}
             {userReview.updatedAt && ` • Updated on ${new Date(userReview.updatedAt).toLocaleDateString()}`}
           </div>
@@ -657,11 +665,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
       )}
 
       {isFormOpen && (
-        <form onSubmit={handleSubmitReview} className="p-6 rounded-2xl bg-stone-850 border border-stone-700 space-y-5 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+        <form onSubmit={handleSubmitReview} className="p-6 rounded-2xl bg-stone-850 border border-[var(--border)] space-y-5 animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
             <div className="flex items-center space-x-2">
               <MessageSquare className="w-4 h-4 text-amber-400" />
-              <h4 className="text-sm font-bold text-white">
+              <h4 className="text-sm font-bold text-fg">
                 {isEditing ? 'Edit Your Dining Review' : 'Write a Verified Community Review'}
               </h4>
             </div>
@@ -671,7 +679,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 setIsFormOpen(false);
                 setIsEditing(false);
               }}
-              className="text-stone-400 hover:text-white text-xs"
+              className="text-[var(--fg-subtle)] hover:text-fg text-xs"
             >
               Cancel
             </button>
@@ -685,7 +693,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-stone-300 block">Overall Dining Rating (1 to 5 Stars) *</label>
+            <label className="text-xs font-semibold text-[var(--fg-muted)] block">Overall Dining Rating (1 to 5 Stars) *</label>
             <div className="flex items-center space-x-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -700,7 +708,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                     className={`w-6 h-6 ${
                       star <= (hoverRating ?? rating)
                         ? 'text-amber-400 fill-amber-400'
-                        : 'text-stone-700 hover:text-stone-500'
+                        : 'text-stone-700 hover:text-[var(--fg-subtle)]'
                     }`}
                   />
                 </button>
@@ -713,8 +721,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
 
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-stone-300 block">Your Review Experience *</label>
-              <span className={`text-[10px] font-mono ${comment.length < 5 || comment.length > 1000 ? 'text-amber-400' : 'text-stone-400'}`}>
+              <label className="text-xs font-semibold text-[var(--fg-muted)] block">Your Review Experience *</label>
+              <span className={`text-[10px] font-mono ${comment.length < 5 || comment.length > 1000 ? 'text-amber-400' : 'text-[var(--fg-subtle)]'}`}>
                 {comment.length} / 1000 characters (min 5)
               </span>
             </div>
@@ -723,25 +731,25 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Describe dishes ordered, portion sizes, flavors, seating ambience, wait times, staff friendliness, and dietary accommodations..."
-              className="w-full px-4 py-3 rounded-xl bg-stone-900 border border-stone-800 text-white text-xs placeholder:text-stone-500 focus:outline-none focus:border-amber-500 transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-fg text-xs placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-amber-500 transition-colors"
             />
           </div>
 
-          <div className="border border-stone-800 rounded-xl overflow-hidden">
+          <div className="border border-[var(--border)] rounded-xl overflow-hidden">
             <button
               type="button"
               onClick={() => setShowAspects(!showAspects)}
-              className="w-full px-4 py-3 bg-stone-900 hover:bg-stone-850 text-left flex items-center justify-between text-xs font-semibold text-stone-300 transition-colors"
+              className="w-full px-4 py-3 bg-[var(--surface)] hover:bg-stone-850 text-left flex items-center justify-between text-xs font-semibold text-[var(--fg-muted)] transition-colors"
             >
               <span className="flex items-center space-x-2">
                 <Utensils className="w-3.5 h-3.5 text-amber-400" />
                 <span>Optional: Rate Specific Dining Dimensions (Food, Service, Ambience, Value)</span>
               </span>
-              {showAspects ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
+              {showAspects ? <ChevronUp className="w-4 h-4 text-[var(--fg-subtle)]" /> : <ChevronDown className="w-4 h-4 text-[var(--fg-subtle)]" />}
             </button>
 
             {showAspects && (
-              <div className="p-4 bg-stone-900/60 space-y-4 border-t border-stone-800">
+              <div className="p-4 bg-[var(--surface)]/60 space-y-4 border-t border-[var(--border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
                     { label: 'Food Quality', val: aspectFood, set: setAspectFood },
@@ -751,7 +759,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   ].map((item, idx) => (
                     <div key={idx} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-stone-300">{item.label}</span>
+                        <span className="text-[var(--fg-muted)]">{item.label}</span>
                         <span className="text-amber-400 font-bold">{item.val} ★</span>
                       </div>
                       <div className="flex items-center space-x-1.5">
@@ -763,7 +771,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                             className={`flex-1 py-1 text-center rounded text-xs font-bold transition-all ${
                               s <= item.val
                                 ? 'bg-amber-500 text-stone-950 shadow-sm'
-                                : 'bg-stone-800 text-stone-400 hover:bg-stone-750'
+                                : 'bg-[var(--surface-hover)] text-[var(--fg-subtle)] hover:bg-stone-750'
                             }`}
                           >
                             {s}
@@ -774,8 +782,8 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   ))}
                 </div>
 
-                <div className="space-y-1.5 pt-2 border-t border-stone-800">
-                  <label className="text-xs text-stone-300 block">Dietary Suitability Rating</label>
+                <div className="space-y-1.5 pt-2 border-t border-[var(--border)]">
+                  <label className="text-xs text-[var(--fg-muted)] block">Dietary Suitability Rating</label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                     {(['excellent', 'adequate', 'poor', 'unsuitable'] as const).map((suit) => (
                       <button
@@ -785,7 +793,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                         className={`py-1.5 px-2 rounded-lg text-xs capitalize font-medium transition-all ${
                           aspectDietarySuitability === suit
                             ? 'bg-emerald-600 text-white shadow-sm'
-                            : 'bg-stone-800 text-stone-300 hover:bg-stone-750'
+                            : 'bg-[var(--surface-hover)] text-[var(--fg-muted)] hover:bg-stone-750'
                         }`}
                       >
                         {suit}
@@ -797,28 +805,28 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
             )}
           </div>
 
-          <div className="border border-stone-800 rounded-xl overflow-hidden">
+          <div className="border border-[var(--border)] rounded-xl overflow-hidden">
             <button
               type="button"
               onClick={() => setShowDietaryReport(!showDietaryReport)}
-              className="w-full px-4 py-3 bg-stone-900 hover:bg-stone-850 text-left flex items-center justify-between text-xs font-semibold text-stone-300 transition-colors"
+              className="w-full px-4 py-3 bg-[var(--surface)] hover:bg-stone-850 text-left flex items-center justify-between text-xs font-semibold text-[var(--fg-muted)] transition-colors"
             >
               <span className="flex items-center space-x-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Optional: Attach Dietary Safety / Allergen Experience</span>
               </span>
-              {showDietaryReport ? <ChevronUp className="w-4 h-4 text-stone-400" /> : <ChevronDown className="w-4 h-4 text-stone-400" />}
+              {showDietaryReport ? <ChevronUp className="w-4 h-4 text-[var(--fg-subtle)]" /> : <ChevronDown className="w-4 h-4 text-[var(--fg-subtle)]" />}
             </button>
 
             {showDietaryReport && (
-              <div className="p-4 bg-stone-900/60 space-y-4 border-t border-stone-800">
+              <div className="p-4 bg-[var(--surface)]/60 space-y-4 border-t border-[var(--border)]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-xs text-stone-300 block">Dietary Restriction</label>
+                    <label className="text-xs text-[var(--fg-muted)] block">Dietary Restriction</label>
                     <select
                       value={reportRequirement}
                       onChange={(e) => setReportRequirement(e.target.value as keyof DietaryOptions)}
-                      className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                     >
                       {Object.entries(DIETARY_LABELS).map(([k, label]) => (
                         <option key={k} value={k}>{label}</option>
@@ -827,11 +835,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs text-stone-300 block">Dining Experience Category</label>
+                    <label className="text-xs text-[var(--fg-muted)] block">Dining Experience Category</label>
                     <select
                       value={reportExperience}
                       onChange={(e) => setReportExperience(e.target.value as DietarySafetyReport['experience'])}
-                      className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                     >
                       <option value="safe_dedicated_prep">Safe & Dedicated Prep Area</option>
                       <option value="safe_cross_contamination_caution">Cross-Contamination Caution</option>
@@ -843,11 +851,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
-                    <label className="text-xs text-stone-300 block">Perceived Cross-Contamination Risk</label>
+                    <label className="text-xs text-[var(--fg-muted)] block">Perceived Cross-Contamination Risk</label>
                     <select
                       value={reportRisk}
                       onChange={(e) => setReportRisk(e.target.value as 'low' | 'moderate' | 'high' | 'unknown')}
-                      className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                     >
                       <option value="low">Low Risk — Separate fryers/prep</option>
                       <option value="moderate">Moderate Risk — Shared surfaces with precautions</option>
@@ -857,14 +865,14 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-xs text-stone-300 block">Kitchen / Prep Observation Notes</label>
+                    <label className="text-xs text-[var(--fg-muted)] block">Kitchen / Prep Observation Notes</label>
                     <input
                       type="text"
                       maxLength={500}
                       value={reportNotes}
                       onChange={(e) => setReportNotes(e.target.value)}
                       placeholder="e.g., Staff changed gloves, dedicated gluten-free toaster used"
-                      className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs placeholder:text-stone-500 focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-amber-500"
                     />
                   </div>
                 </div>
@@ -879,7 +887,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 setIsFormOpen(false);
                 setIsEditing(false);
               }}
-              className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 text-xs font-semibold transition-colors"
+              className="px-4 py-2 rounded-xl bg-[var(--surface-hover)] hover:bg-stone-700 text-[var(--fg-muted)] text-xs font-semibold transition-colors"
             >
               Cancel
             </button>
@@ -897,31 +905,31 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
 
       {isStandaloneReportModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="max-w-lg w-full p-6 rounded-3xl bg-stone-900 border border-stone-700 space-y-5 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+          <div className="max-w-lg w-full p-6 rounded-3xl bg-[var(--surface)] border border-[var(--border)] space-y-5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center space-x-2">
                 <ShieldAlert className="w-5 h-5 text-amber-400" />
-                <h4 className="text-base font-bold text-white">Report Dietary Safety & Cross-Contamination</h4>
+                <h4 className="text-base font-bold text-fg">Report Dietary Safety & Cross-Contamination</h4>
               </div>
               <button
                 onClick={() => setIsStandaloneReportModalOpen(false)}
-                className="text-stone-400 hover:text-white"
+                className="text-[var(--fg-subtle)] hover:text-fg"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <p className="text-xs text-stone-300 leading-relaxed">
+            <p className="text-xs text-[var(--fg-muted)] leading-relaxed">
               Help community diners with food allergies, celiac, religious, or dietary choices. Your report is shared with diners and factored into SmartDine AI&apos;s dietary scoring as an unverified user report.
             </p>
 
             <form onSubmit={handleSubmitStandaloneDietaryReport} className="space-y-4">
               <div className="space-y-1">
-                <label className="text-xs font-medium text-stone-300 block">Dietary Requirement</label>
+                <label className="text-xs font-medium text-[var(--fg-muted)] block">Dietary Requirement</label>
                 <select
                   value={reportRequirement}
                   onChange={(e) => setReportRequirement(e.target.value as keyof DietaryOptions)}
-                  className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                 >
                   {Object.entries(DIETARY_LABELS).map(([k, label]) => (
                     <option key={k} value={k}>{label}</option>
@@ -930,11 +938,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-medium text-stone-300 block">Dining Safety Experience</label>
+                <label className="text-xs font-medium text-[var(--fg-muted)] block">Dining Safety Experience</label>
                 <select
                   value={reportExperience}
                   onChange={(e) => setReportExperience(e.target.value as DietarySafetyReport['experience'])}
-                  className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                 >
                   <option value="safe_dedicated_prep">Safe & Dedicated Prep Area (Verified safe kitchen handling)</option>
                   <option value="safe_cross_contamination_caution">Cross-Contamination Caution (Tolerable, but shared cookware)</option>
@@ -944,11 +952,11 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-medium text-stone-300 block">Perceived Risk Level</label>
+                <label className="text-xs font-medium text-[var(--fg-muted)] block">Perceived Risk Level</label>
                 <select
                   value={reportRisk}
                   onChange={(e) => setReportRisk(e.target.value as 'low' | 'moderate' | 'high' | 'unknown')}
-                  className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs focus:outline-none focus:border-amber-500"
                 >
                   <option value="low">Low Risk</option>
                   <option value="moderate">Moderate Risk</option>
@@ -958,14 +966,14 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-medium text-stone-300 block">Kitchen Preparation Notes</label>
+                <label className="text-xs font-medium text-[var(--fg-muted)] block">Kitchen Preparation Notes</label>
                 <textarea
                   rows={3}
                   maxLength={500}
                   value={reportNotes}
                   onChange={(e) => setReportNotes(e.target.value)}
                   placeholder="e.g., Staff was knowledgeable about gluten allergy and wiped prep surface down; separate fryer used."
-                  className="w-full px-3 py-2 rounded-xl bg-stone-800 border border-stone-700 text-white text-xs placeholder:text-stone-500 focus:outline-none focus:border-amber-500"
+                  className="w-full px-3 py-2 rounded-xl bg-[var(--surface-hover)] border border-[var(--border)] text-white text-xs placeholder:text-[var(--fg-subtle)] focus:outline-none focus:border-amber-500"
                 />
               </div>
 
@@ -973,7 +981,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 <button
                   type="button"
                   onClick={() => setIsStandaloneReportModalOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-stone-800 text-stone-300 text-xs font-semibold hover:bg-stone-750"
+                  className="px-4 py-2 rounded-xl bg-[var(--surface-hover)] text-[var(--fg-muted)] text-xs font-semibold hover:bg-stone-750"
                 >
                   Cancel
                 </button>
@@ -992,7 +1000,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
       )}
 
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-800 pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
           <div className="flex items-center space-x-1.5 overflow-x-auto pb-1">
             <button
               onClick={() => {
@@ -1002,7 +1010,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 starFilter === null && !onlyDietaryReports
                   ? 'bg-amber-500 text-stone-950 shadow-sm'
-                  : 'bg-stone-850 text-stone-300 hover:bg-stone-800'
+                  : 'bg-stone-850 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               All Reviews ({allReviews.length})
@@ -1017,7 +1025,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                   starFilter === s
                     ? 'bg-amber-500 text-stone-950 shadow-sm'
-                    : 'bg-stone-850 text-stone-300 hover:bg-stone-800'
+                    : 'bg-stone-850 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
                 }`}
               >
                 {s} ★
@@ -1031,27 +1039,27 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1 transition-all ${
                 onlyDietaryReports
                   ? 'bg-emerald-500 text-stone-950 shadow-sm'
-                  : 'bg-stone-850 text-stone-300 hover:bg-stone-800'
+                  : 'bg-stone-850 text-[var(--fg-muted)] hover:bg-[var(--surface-hover)]'
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>With Dietary Safety</span>
             </button>
           </div>
-          <span className="text-xs text-stone-400">
+          <span className="text-xs text-[var(--fg-subtle)]">
             Showing {filteredReviews.length} of {allReviews.length} reviews
           </span>
         </div>
 
         {loading ? (
-          <div className="py-12 flex flex-col items-center justify-center space-y-2 text-stone-400">
+          <div className="py-12 flex flex-col items-center justify-center space-y-2 text-[var(--fg-subtle)]">
             <Loader2 className="w-6 h-6 animate-spin text-amber-500" />
             <p className="text-xs">Loading verified customer reviews...</p>
           </div>
         ) : filteredReviews.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-stone-850 border border-stone-800 text-stone-400 space-y-2">
+          <div className="p-8 text-center rounded-2xl bg-stone-850 border border-[var(--border)] text-[var(--fg-subtle)] space-y-2">
             <MessageSquare className="w-8 h-8 text-stone-600 mx-auto" />
-            <p className="text-sm font-medium text-stone-300">No reviews found matching the selected filter.</p>
+            <p className="text-sm font-medium text-[var(--fg-muted)]">No reviews found matching the selected filter.</p>
             <button
               onClick={() => {
                 setStarFilter(null);
@@ -1070,18 +1078,18 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                 <div
                   key={rev.id}
                   className={`p-4 rounded-2xl bg-stone-850 border transition-all flex flex-col justify-between space-y-3 ${
-                    isOwner ? 'border-amber-500/50 shadow-md shadow-amber-500/5' : 'border-stone-800'
+                    isOwner ? 'border-amber-500/50 shadow-md shadow-amber-500/5' : 'border-[var(--border)]'
                   }`}
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
-                        <div className="w-7 h-7 rounded-full bg-stone-800 border border-stone-700 flex items-center justify-center text-xs font-bold text-stone-200">
+                        <div className="w-7 h-7 rounded-full bg-[var(--surface-hover)] border border-[var(--border)] flex items-center justify-center text-xs font-bold text-fg">
                           {rev.author.charAt(0).toUpperCase()}
                         </div>
                         <div>
                           <div className="flex items-center space-x-1.5">
-                            <span className="font-semibold text-xs text-white">{rev.author}</span>
+                            <span className="font-semibold text-xs text-fg">{rev.author}</span>
                             {isOwner && (
                               <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">
                                 You
@@ -1094,42 +1102,54 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                               </span>
                             )}
                           </div>
-                          <span className="text-[10px] text-stone-400">
+                          <span className="text-[10px] text-[var(--fg-subtle)]">
                             {new Date(rev.date).toLocaleDateString()}
                             {rev.updatedAt && ' (edited)'}
                           </span>
                         </div>
                       </div>
 
-                      <div className="flex items-center space-x-1 bg-stone-900 px-2 py-0.5 rounded-lg border border-stone-800">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span className="text-xs font-bold text-amber-300 font-mono">{rev.rating}</span>
+                      <div className={`flex items-center space-x-1.5 px-2 py-0.5 rounded-lg border leading-none ${
+                        resolvedTheme === 'romantic'
+                          ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
+                          : 'bg-[var(--surface)] border-[var(--border)] text-amber-300'
+                      }`}>
+                        {resolvedTheme === 'romantic' ? (
+                          <HeartRating value={rev.rating} size={11} showValue={false} />
+                        ) : (
+                          <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                        )}
+                        <span className={`text-xs font-bold font-mono leading-none ${
+                          resolvedTheme === 'romantic' ? 'text-rose-300' : 'text-amber-300'
+                        }`}>
+                          {rev.rating}
+                        </span>
                       </div>
                     </div>
 
-                    <p className="text-xs text-stone-300 leading-relaxed italic">
+                    <p className="text-xs text-[var(--fg-muted)] leading-relaxed italic">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
 
                     {rev.aspects && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {rev.aspects.foodQuality && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-900 border border-stone-800 text-stone-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)]">
                             Food: {rev.aspects.foodQuality} ★
                           </span>
                         )}
                         {rev.aspects.service && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-900 border border-stone-800 text-stone-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)]">
                             Service: {rev.aspects.service} ★
                           </span>
                         )}
                         {rev.aspects.ambience && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-900 border border-stone-800 text-stone-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)]">
                             Ambience: {rev.aspects.ambience} ★
                           </span>
                         )}
                         {rev.aspects.valueForMoney && (
-                          <span className="px-2 py-0.5 rounded text-[10px] bg-stone-900 border border-stone-800 text-stone-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] bg-[var(--surface)] border border-[var(--border)] text-[var(--fg-muted)]">
                             Value: {rev.aspects.valueForMoney} ★
                           </span>
                         )}
@@ -1137,18 +1157,18 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                     )}
 
                     {rev.dietarySafetyReport && (
-                      <div className="p-2.5 rounded-xl bg-stone-900 border border-stone-800 space-y-1">
+                      <div className="p-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] space-y-1">
                         <div className="flex items-center space-x-1.5">
                           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                           <span className="text-[11px] font-bold text-emerald-300">
                             {DIETARY_LABELS[rev.dietarySafetyReport.dietaryRequirement]}:
                           </span>
-                          <span className="text-[11px] text-stone-300">
+                          <span className="text-[11px] text-[var(--fg-muted)]">
                             {EXPERIENCE_BADGES[rev.dietarySafetyReport.experience]?.label}
                           </span>
                         </div>
                         {rev.dietarySafetyReport.notes && (
-                          <p className="text-[10px] text-stone-400 italic">
+                          <p className="text-[10px] text-[var(--fg-subtle)] italic">
                             &ldquo;{rev.dietarySafetyReport.notes}&rdquo;
                           </p>
                         )}
@@ -1157,7 +1177,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({ restaurant, onRe
                   </div>
 
                   {isOwner && (
-                    <div className="flex items-center justify-end space-x-2 pt-2 border-t border-stone-800/80">
+                    <div className="flex items-center justify-end space-x-2 pt-2 border-t border-[var(--border)]/80">
                       <button
                         onClick={handleStartEdit}
                         className="text-[11px] text-amber-400 hover:text-amber-300 flex items-center space-x-1"

@@ -185,10 +185,10 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
   const latestElapsedMs = recordedEvents.length > 0 ? recordedEvents[recordedEvents.length - 1].elapsedMs || 0 : 0;
 
   return (
-    <div className="bg-stone-900 border border-stone-800 hover:border-amber-500/40 rounded-3xl p-5 sm:p-6 mb-8 shadow-2xl transition-all relative overflow-hidden">
+    <div className="bg-[var(--surface)] border border-[var(--border)] hover:border-amber-500/40 rounded-3xl p-5 sm:p-6 mb-8 shadow-2xl transition-all relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div className="flex items-start sm:items-center space-x-3">
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
@@ -234,7 +234,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-xs text-stone-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+            <p className="text-xs text-[var(--fg-subtle)] mt-0.5 flex flex-wrap items-center gap-x-2">
               <span>Query: &ldquo;{displayQuery}&rdquo;</span>
               <span>•</span>
               <span>12 Real Pipeline Stages</span>
@@ -260,7 +260,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
           )}
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="px-3.5 py-1.5 rounded-xl bg-stone-850 hover:bg-stone-800 text-stone-300 hover:text-white text-xs font-medium border border-stone-750 transition-colors flex items-center space-x-1.5 shadow-sm"
+            className="px-3.5 py-1.5 rounded-xl bg-stone-850 hover:bg-[var(--surface-hover)] text-[var(--fg-muted)] hover:text-white text-xs font-medium border border-stone-750 transition-colors flex items-center space-x-1.5 shadow-sm"
           >
             <span>{isExpanded ? 'Collapse Architecture Audit' : 'Inspect All 12 Stages'}</span>
             {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -268,7 +268,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-[11px] text-stone-400 mt-4 mb-2">
+      <div className="flex items-center justify-between text-[11px] text-[var(--fg-subtle)] mt-4 mb-2">
         <span>Backend Pipeline Progress</span>
         <span className="font-mono text-amber-400">
           {completedCount + skippedCount} of 12 stages accounted for
@@ -286,8 +286,8 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
             status = 'pending';
           }
 
-          let cardBorder = 'border-stone-800 bg-stone-850/50 text-stone-400';
-          let badgeColor = 'text-stone-500 bg-stone-800';
+          let cardBorder = 'border-[var(--border)] bg-stone-850/50 text-[var(--fg-subtle)]';
+          let badgeColor = 'text-[var(--fg-subtle)] bg-[var(--surface-hover)]';
           let statusLabel = 'Pending';
 
           if (status === 'completed') {
@@ -299,8 +299,8 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
             badgeColor = 'text-amber-400 bg-amber-950 border border-amber-500/50';
             statusLabel = 'Running...';
           } else if (status === 'skipped') {
-            cardBorder = 'border-stone-750 bg-stone-900/60 text-stone-400 border-dashed';
-            badgeColor = 'text-stone-400 bg-stone-800';
+            cardBorder = 'border-stone-750 bg-[var(--surface)]/60 text-[var(--fg-subtle)] border-dashed';
+            badgeColor = 'text-[var(--fg-subtle)] bg-[var(--surface-hover)]';
             statusLabel = 'Skipped';
           } else if (status === 'fallback') {
             cardBorder = 'border-amber-500/40 bg-amber-950/20 text-amber-300';
@@ -340,7 +340,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                   {statusLabel}
                 </span>
                 {ev?.elapsedMs !== undefined ? (
-                  <span className="font-mono text-stone-400 text-[10px]">{ev.elapsedMs}ms</span>
+                  <span className="font-mono text-[var(--fg-subtle)] text-[10px]">{ev.elapsedMs}ms</span>
                 ) : (
                   <span className="text-stone-600 text-[10px]">--</span>
                 )}
@@ -364,9 +364,9 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
       )}
 
       {isExpanded && (
-        <div className="mt-6 pt-5 border-t border-stone-800 space-y-5 animate-fade-in text-xs">
+        <div className="mt-6 pt-5 border-t border-[var(--border)] space-y-5 animate-fade-in text-xs">
           {result?.aiSynthesis && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-stone-950 border border-amber-500/30 text-stone-200 space-y-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border border-amber-500/30 text-fg space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2 text-amber-400 font-serif font-bold text-sm">
                   <Sparkles className="w-4 h-4" />
@@ -376,17 +376,17 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                   {result.pipelineMetadata.geminiModelUsed}
                 </span>
               </div>
-              <p className="text-stone-300 text-xs leading-relaxed">
+              <p className="text-[var(--fg-muted)] text-xs leading-relaxed">
                 {result.aiSynthesis.overallSummary}
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-stone-800 text-[11px]">
-                <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[var(--border)] text-[11px]">
+                <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
                   <strong className="text-amber-300 block mb-1">Key Trade-off Comparison:</strong>
-                  <p className="text-stone-400">{result.aiSynthesis.keyTradeoffs}</p>
+                  <p className="text-[var(--fg-subtle)]">{result.aiSynthesis.keyTradeoffs}</p>
                 </div>
-                <div className="p-3 rounded-xl bg-stone-900 border border-stone-800">
+                <div className="p-3 rounded-xl bg-[var(--surface)] border border-[var(--border)]">
                   <strong className="text-emerald-400 block mb-1">Dietary & Allergen Verification:</strong>
-                  <p className="text-stone-400">{result.aiSynthesis.dietaryAssurance}</p>
+                  <p className="text-[var(--fg-subtle)]">{result.aiSynthesis.dietaryAssurance}</p>
                 </div>
               </div>
             </div>
@@ -405,10 +405,10 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                 return (
                   <div
                     key={def.id}
-                    className="p-3 rounded-xl bg-stone-850/60 border border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    className="p-3 rounded-xl bg-stone-850/60 border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div className="flex items-start space-x-2.5">
-                      <div className="w-6 h-6 rounded-lg bg-stone-800 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-6 h-6 rounded-lg bg-[var(--surface-hover)] flex items-center justify-center shrink-0 mt-0.5">
                         <Icon className="w-3.5 h-3.5 text-amber-400" />
                       </div>
                       <div>
@@ -423,16 +423,16 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                                 : status === 'fallback'
                                 ? 'bg-amber-950 text-amber-300 border border-amber-600/40'
                                 : status === 'skipped'
-                                ? 'bg-stone-800 text-stone-400'
+                                ? 'bg-[var(--surface-hover)] text-[var(--fg-subtle)]'
                                 : status === 'running'
                                 ? 'bg-amber-950 text-amber-300 animate-pulse'
-                                : 'bg-stone-800 text-stone-500'
+                                : 'bg-[var(--surface-hover)] text-[var(--fg-subtle)]'
                             }`}
                           >
                             {status}
                           </span>
                         </div>
-                        <p className="text-[11px] text-stone-400 mt-0.5">
+                        <p className="text-[11px] text-[var(--fg-subtle)] mt-0.5">
                           {ev ? ev.description : def.defaultDescription}
                         </p>
                         {ev?.metrics && Object.keys(ev.metrics).length > 0 && (
@@ -440,7 +440,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                             {Object.entries(ev.metrics).map(([k, v]) => (
                               <span
                                 key={k}
-                                className="font-mono text-[9px] px-1.5 py-0.2 rounded bg-stone-900 border border-stone-750 text-stone-300"
+                                className="font-mono text-[9px] px-1.5 py-0.2 rounded bg-[var(--surface)] border border-stone-750 text-[var(--fg-muted)]"
                               >
                                 {k}: <strong className="text-amber-400">{String(v)}</strong>
                               </span>
@@ -450,7 +450,7 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="font-mono text-xs text-stone-400">
+                      <span className="font-mono text-xs text-[var(--fg-subtle)]">
                         {ev?.elapsedMs !== undefined ? `+${ev.elapsedMs}ms` : '--'}
                       </span>
                     </div>
@@ -462,18 +462,18 @@ export const RAGVisualizer: React.FC<RAGVisualizerProps> = ({
 
           {result?.aiSynthesis?.groundingProof && result.aiSynthesis.groundingProof.length > 0 && (
             <div className="pt-2">
-              <h5 className="font-semibold text-stone-200 mb-2 flex items-center space-x-1.5">
+              <h5 className="font-semibold text-fg mb-2 flex items-center space-x-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Verified Candidate-ID Citation Audit Log</span>
               </h5>
               <div className="space-y-2">
                 {result.aiSynthesis.groundingProof.map((proof, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-stone-950/80 border border-stone-800">
+                  <div key={idx} className="p-3 rounded-xl bg-[var(--bg-elevated)]/80 border border-[var(--border)]">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-bold text-amber-300 text-xs">{proof.restaurantName}</span>
                       <span className="font-mono text-[10px] text-emerald-400">ID: {proof.restaurantId} (Verified)</span>
                     </div>
-                    <ul className="list-disc list-inside space-y-0.5 text-stone-300 text-[11px]">
+                    <ul className="list-disc list-inside space-y-0.5 text-[var(--fg-muted)] text-[11px]">
                       {proof.evidencePoints.map((pt, pIdx) => (
                         <li key={pIdx}>{pt}</li>
                       ))}

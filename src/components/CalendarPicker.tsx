@@ -126,7 +126,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
             selectedDate === todayISO
               ? 'bg-amber-500 text-stone-950 font-bold shadow-sm'
-              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-white hover:border-stone-600'
+              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-fg hover:border-stone-600'
           }`}
         >
           Today
@@ -141,7 +141,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
             selectedDate === tomorrowISO
               ? 'bg-amber-500 text-stone-950 font-bold shadow-sm'
-              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-white hover:border-stone-600'
+              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-fg hover:border-stone-600'
           }`}
         >
           Tomorrow
@@ -157,7 +157,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
             selectedDate === weekendISO
               ? 'bg-amber-500 text-stone-950 font-bold shadow-sm'
-              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-white hover:border-stone-600'
+              : 'bg-stone-900 border border-stone-750 text-stone-300 hover:text-fg hover:border-stone-600'
           }`}
         >
           This Weekend
@@ -170,13 +170,13 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
           type="button"
           onClick={handlePrevMonth}
           disabled={isPrevDisabled}
-          className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 disabled:opacity-30 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors"
+          className="p-1.5 rounded-lg text-stone-400 hover:text-fg hover:bg-stone-800 disabled:opacity-30 disabled:hover:bg-transparent disabled:cursor-not-allowed transition-colors"
           aria-label="Previous month"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        <div className="flex items-center space-x-2 font-serif text-sm font-bold text-white tracking-wide">
+        <div className="flex items-center space-x-2 font-serif text-sm font-bold text-fg tracking-wide">
           <CalendarIcon className="w-3.5 h-3.5 text-amber-500" />
           <span>
             {monthNames[viewMonth]} {viewYear}
@@ -186,7 +186,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
         <button
           type="button"
           onClick={handleNextMonth}
-          className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+          className="p-1.5 rounded-lg text-stone-400 hover:text-fg hover:bg-stone-800 transition-colors"
           aria-label="Next month"
         >
           <ChevronRight className="w-4 h-4" />
@@ -237,7 +237,7 @@ export const CalendarPicker: React.FC<CalendarPickerProps> = ({
                   ? 'bg-amber-500 text-stone-950 font-bold shadow-md shadow-amber-500/25 scale-105 z-10'
                   : isDisabled
                   ? 'text-stone-600 opacity-40 cursor-not-allowed'
-                  : 'text-stone-200 hover:bg-stone-800 hover:text-white'
+                  : 'text-stone-200 hover:bg-stone-800 hover:text-fg'
               } ${isToday && !isSelected ? 'border border-amber-500/50 text-amber-300' : ''}`}
             >
               <span>{dayNum}</span>
